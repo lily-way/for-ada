@@ -114,7 +114,7 @@ label scene_4_interaction_10:
             scene_4_interaction_10_file_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_22
 
     $ progress_interactions = scene_4_interaction_10_bed_objects
 
@@ -124,7 +124,7 @@ label scene_4_interaction_10:
             scene_4_interaction_10_bed_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_23
 
     hide headshot_cait
     hide young_ada

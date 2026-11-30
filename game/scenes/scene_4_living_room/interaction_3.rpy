@@ -48,26 +48,26 @@ label scene_4_interaction_3:
     scene bg ada_hand_2 at background_fixed
     with fade
 
-    call single_blur
+    call single_blur from _call_single_blur_15
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "You’re perfect."
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_16
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "So full of life."
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_17
 
     menu:
 
         "REMEMBER.":
-            call scene_4_memory_next
+            call scene_4_memory_next from _call_scene_4_memory_next_8
 
     scene bg ada_hand_2 at background_fixed
     with fade
@@ -105,21 +105,21 @@ label scene_4_interaction_3:
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_18
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "We’ve come so far together."
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_19
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "We’ve grown so much."
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_20
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "I’ll save you every time."

@@ -103,7 +103,7 @@ define scene_4_interaction_2_d9_exposed_objects = [
 
 label scene_4_interaction_2:
 
-    call scene_4_interaction_2_kitchen_floor
+    call scene_4_interaction_2_kitchen_floor from _call_scene_4_interaction_2_kitchen_floor
 
     $ progress_interactions = scene_4_interaction_2_return_door_objects
 
@@ -113,7 +113,7 @@ label scene_4_interaction_2:
             scene_4_interaction_2_return_door_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_25
 
     $ progress_interactions = scene_4_interaction_2_return_armchair_objects
 
@@ -123,7 +123,7 @@ label scene_4_interaction_2:
             scene_4_interaction_2_return_armchair_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_26
 
     hide headshot_cait
 
@@ -184,7 +184,7 @@ label scene_4_interaction_2_kitchen_floor:
             scene_4_interaction_2_d9_neck_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_27
 
     $ progress_interactions = scene_4_interaction_2_d9_clothed_objects
 
@@ -194,7 +194,7 @@ label scene_4_interaction_2_kitchen_floor:
             scene_4_interaction_2_d9_clothed_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_28
 
     $ progress_interactions = scene_4_interaction_2_d9_exposed_objects
 
@@ -204,7 +204,7 @@ label scene_4_interaction_2_kitchen_floor:
             scene_4_interaction_2_d9_exposed_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_29
 
     scene expression scene_4_interaction_1_background("kitchen") as bg at background_freeze
     with fade
@@ -245,40 +245,40 @@ label scene_4_interaction_2_d9_neck:
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_6
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(Can’t…)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_7
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(Ugh…!)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_8
 
     $ scene_4_interaction_2_memory_before = scene_4_memories_played
 
     menu:
 
         "Remember…":
-            call scene_4_memory_next
+            call scene_4_memory_next from _call_scene_4_memory_next_2
 
         "Remember…":
-            call scene_4_memory_next
+            call scene_4_memory_next from _call_scene_4_memory_next_3
 
         "Remember…":
-            call scene_4_memory_next
+            call scene_4_memory_next from _call_scene_4_memory_next_4
 
         "Stay focused":
             pass
 
         "Remember…":
-            call scene_4_memory_next
+            call scene_4_memory_next from _call_scene_4_memory_next_5
 
     if scene_4_memories_played > scene_4_interaction_2_memory_before:
 
@@ -373,21 +373,21 @@ label scene_4_interaction_2_d9_exposed:
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_9
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(Fuck!)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_10
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(I–)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_11
 
     $ scene_4_interaction_2_memories_to_play = 2 if scene_4_memories_played < 2 else 1
 
@@ -410,7 +410,7 @@ label scene_4_interaction_2_d9_exposed:
 
     while scene_4_interaction_2_memories_to_play > 0:
 
-        call scene_4_memory_next
+        call scene_4_memory_next from _call_scene_4_memory_next_6
 
         $ scene_4_interaction_2_memories_to_play -= 1
 
@@ -427,21 +427,21 @@ label scene_4_interaction_2_return_to_living_room:
 
     show expression scene_4_interaction_1_background("kitchen") as bg at background_freeze
 
-    call single_blur
+    call single_blur from _call_single_blur_12
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(*huff* *huff*)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_13
 
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(Just hold on…)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_14
 
     $ scene_4_interaction_2_memories_to_play = 2 if scene_4_memories_played == 2 else 1
 
@@ -488,7 +488,7 @@ label scene_4_interaction_2_return_to_living_room:
 
     while scene_4_interaction_2_memories_to_play > 0:
 
-        call scene_4_memory_next
+        call scene_4_memory_next from _call_scene_4_memory_next_7
 
         $ scene_4_interaction_2_memories_to_play -= 1
 

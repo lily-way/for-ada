@@ -98,7 +98,7 @@ label scene_3_interaction_3:
             scene_3_interaction_3_clothed_torso_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_14
 
     $ progress_interactions = scene_3_interaction_3_exposed_torso_objects
 
@@ -108,7 +108,7 @@ label scene_3_interaction_3:
             scene_3_interaction_3_exposed_torso_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_15
 
     $ progress_interactions = scene_3_interaction_3_exposed_ribcage_objects
 
@@ -118,7 +118,7 @@ label scene_3_interaction_3:
             scene_3_interaction_3_exposed_ribcage_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_16
 
     $ progress_interactions = scene_3_interaction_3_exposed_organs_objects
 
@@ -128,7 +128,7 @@ label scene_3_interaction_3:
             scene_3_interaction_3_exposed_organs_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_17
 
     $ progress_interactions = None
     $ progress_open = False

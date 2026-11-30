@@ -59,7 +59,7 @@ label scene_1_interaction_2:
     while not scene_1_interaction_2_register_done:
 
         call screen interaction_screen(scene_1_interaction_2_objects)
-        call expression _return
+        call expression _return from _call_expression_1
 
     show bg store at background_freeze
 

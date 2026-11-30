@@ -223,7 +223,7 @@ label scene_2_interaction_1:
                 scene_2_interaction_1_kitchen_objects
             )
 
-        call expression _return
+        call expression _return from _call_expression_2
 
     hide headshot_ada
     hide headshot_cait
@@ -741,13 +741,13 @@ label scene_2_interaction_1_radio:
         menu:
 
             "Channel 96.5":
-                call scene_2_interaction_1_radio_965
+                call scene_2_interaction_1_radio_965 from _call_scene_2_interaction_1_radio_965
 
             "Channel 105.1":
-                call scene_2_interaction_1_radio_1051
+                call scene_2_interaction_1_radio_1051 from _call_scene_2_interaction_1_radio_1051
 
             "Channel 107.0":
-                call scene_2_interaction_1_radio_1070
+                call scene_2_interaction_1_radio_1070 from _call_scene_2_interaction_1_radio_1070
 
             "Turn off radio":
 
@@ -970,24 +970,24 @@ label scene_2_interaction_1_radio_1070:
         menu:
 
             "The landscape":
-                call scene_2_interaction_1_radio_landscape
+                call scene_2_interaction_1_radio_landscape from _call_scene_2_interaction_1_radio_landscape
 
             "The people":
-                call scene_2_interaction_1_radio_people
+                call scene_2_interaction_1_radio_people from _call_scene_2_interaction_1_radio_people
 
             "The transportation":
-                call scene_2_interaction_1_radio_transportation
+                call scene_2_interaction_1_radio_transportation from _call_scene_2_interaction_1_radio_transportation
         
         hide headshot_ada
         show headshot_cait sweet at headshot_left, speaking
         cait "Alright, I’m convinced."
 
         hide headshot_cait
-        show headshot_ada_happy at headshot_right, speaking
+        show headshot_ada happy at headshot_right, speaking
         ada "Heck yes!"
         ada "Once I’m feeling better, I’ll start looking into details."
 
-        show headshot_ada_mischief at headshot_right, speaking
+        show headshot_ada mischief at headshot_right, speaking
         ada "Just you wait…"
 
         hide headshot_ada

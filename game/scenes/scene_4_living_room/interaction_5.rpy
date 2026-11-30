@@ -60,7 +60,7 @@ label scene_4_interaction_5:
             scene_4_interaction_5_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_31
 
     $ progress_interactions = None
     $ progress_open = False

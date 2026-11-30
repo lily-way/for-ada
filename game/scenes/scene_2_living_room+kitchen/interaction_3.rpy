@@ -68,7 +68,7 @@ label scene_2_interaction_3:
     while not scene_2_interaction_3_armchair_done:
 
         call screen interaction_screen(scene_2_interaction_3_objects)
-        call expression _return
+        call expression _return from _call_expression_10
 
     $ progress_interactions = None
     $ progress_open = False

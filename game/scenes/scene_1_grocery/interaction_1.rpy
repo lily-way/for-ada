@@ -100,7 +100,7 @@ label scene_1_interaction_1:
 
         show bg store at background_freeze
 
-        call expression _return
+        call expression _return from _call_expression
 
     $ progress_interactions = None
     $ progress_open = False

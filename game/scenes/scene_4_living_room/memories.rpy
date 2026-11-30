@@ -17,19 +17,19 @@ default scene_4_memories_played = 0
 label scene_4_memory_next:
 
     if scene_4_memories_played == 0:
-        call scene_4_memory_1
+        call scene_4_memory_1 from _call_scene_4_memory_1
 
     elif scene_4_memories_played == 1:
-        call scene_4_memory_2
+        call scene_4_memory_2 from _call_scene_4_memory_2
 
     elif scene_4_memories_played == 2:
-        call scene_4_memory_3
+        call scene_4_memory_3 from _call_scene_4_memory_3
 
     elif scene_4_memories_played == 3:
-        call scene_4_memory_4
+        call scene_4_memory_4 from _call_scene_4_memory_4
 
     elif scene_4_memories_played == 4:
-        call scene_4_memory_5
+        call scene_4_memory_5 from _call_scene_4_memory_5
 
     if scene_4_memories_played < 5:
         $ scene_4_memories_played += 1

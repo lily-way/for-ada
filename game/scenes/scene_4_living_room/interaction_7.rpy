@@ -46,7 +46,7 @@ label scene_4_interaction_7:
             scene_4_interaction_7_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_34
 
     hide headshot_cait
 

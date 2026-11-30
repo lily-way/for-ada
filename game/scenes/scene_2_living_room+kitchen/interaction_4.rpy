@@ -132,7 +132,7 @@ label scene_2_interaction_4:
 
             call screen interaction_screen(scene_2_interaction_4_kitchen_objects)
 
-        call expression _return
+        call expression _return from _call_expression_11
 
     $ progress_interactions = None
     $ progress_open = False
