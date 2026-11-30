@@ -35,3 +35,6 @@ build/
 .env.*
 *.pem
 *.key
+
+# Backup files
+*.bak
