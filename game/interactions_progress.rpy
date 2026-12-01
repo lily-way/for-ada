@@ -18,7 +18,6 @@ init python:
 
     def get_interaction_progress(objects, mandatory):
 
-        # Count each completed variable only once.
         unique_interactions = {
             obj.completed
             for obj in objects
