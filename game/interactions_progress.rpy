@@ -39,6 +39,25 @@ init python:
 
 
 ################################################################################
+## Interaction Highlight
+################################################################################
+
+transform interaction_highlight_flash:
+
+    alpha 0.0
+
+    linear 0.15 alpha 0.4
+    pause 0.20
+    linear 0.15 alpha 0.0
+
+    pause 0.15
+
+    linear 0.15 alpha 0.4
+    pause 0.20
+    linear 0.15 alpha 0.0
+
+
+################################################################################
 ## Progress Display
 ################################################################################
 
@@ -46,9 +65,39 @@ screen interaction_progress_overlay():
 
     zorder 200
 
+    default highlight_active = False
+
     if progress_interactions is not None:
 
         key "K_q" action Function(toggle_progress)
+
+        key "K_r" action If(
+            not highlight_active,
+            SetScreenVariable("highlight_active", True),
+            NullAction()
+        )
+
+        if highlight_active:
+
+            timer 1.15 action SetScreenVariable("highlight_active", False)
+
+            fixed:
+                xsize 2300
+                ysize 1200
+
+                at background_pan
+
+                for interaction in progress_interactions:
+
+                    if not interaction.is_completed():
+
+                        add Solid(gui.cursor_mandatory_color if interaction.mandatory else gui.cursor_optional_color):
+                            xpos interaction.area[0]
+                            ypos interaction.area[1]
+                            xsize interaction.area[2]
+                            ysize interaction.area[3]
+
+                            at interaction_highlight_flash
 
         if progress_open:
 

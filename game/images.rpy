@@ -10,8 +10,10 @@ image bg countertop_pot_closed = "images/backgrounds/Kitchen_Counter_Closed_BC.p
 image bg countertop_pot_open = "images/backgrounds/Kitchen_Counter_Open_BC.png"
 image bg storefront_window = "images/backgrounds/Storefront_BC_Window.png"
 image bg storefront_no_window = "images/backgrounds/Storefront_BC_No_Window.png"
-image bg interior_grocery_store_night = "images/backgrounds/Grocery_BC.png"
 image bg hospital = "images/backgrounds/hospital.png"
+image bg store_night = "images/backgrounds/Grocery_Night.png"
+image bg kitchen_night = "images/backgrounds/Kitchen_Night.png"
+image bg living_room_night = "images/backgrounds/Living_Room_Night.png"
 
 
 ################################################################################

@@ -216,12 +216,7 @@ define scene_2_interaction_2_pot_objects = [
 ## Progress Interactions
 ################################################################################
 
-define scene_2_interaction_2_kitchen_progress_objects = [
-    scene_2_interaction_2_objects[0],
-    scene_2_interaction_2_objects[3],
-    scene_2_interaction_2_objects[4]
-]
-
+define scene_2_interaction_2_kitchen_progress_objects = scene_2_interaction_2_objects
 
 define scene_2_interaction_2_vegetable_progress_objects = (
     scene_2_interaction_2_apiaceae_objects

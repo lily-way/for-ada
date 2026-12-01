@@ -1268,6 +1268,14 @@ screen help():
 screen keyboard_help():
 
     hbox:
+        label _("Q")
+        text _("View mandatory and optional interaction progress.")
+
+    hbox:
+        label _("R")
+        text _("Highlight available interactions.")
+        
+    hbox:
         label _("Enter")
         text _("Advances dialogue and activates the interface.")
 

@@ -16,7 +16,7 @@ label scene_3_dialogue_3:
     "Every year of farm work was visible in her arms and shoulders."
     "The reserved academic that the grocers knew before seemed to have disappeared."
 
-    scene bg interior_grocery_store_night at background_fixed
+    scene bg store_night at background_fixed
     with Dissolve(0.5)
 
     show martins_wife horror at sprite_middle, speaking

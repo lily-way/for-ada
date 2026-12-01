@@ -98,13 +98,7 @@ define scene_3_interaction_2_objects = [
 ## Progress Interactions
 ################################################################################
 
-define scene_3_interaction_2_progress_objects = [
-    scene_3_interaction_2_objects[0],
-    scene_3_interaction_2_objects[2],
-    scene_3_interaction_2_objects[4],
-    scene_3_interaction_2_objects[6]
-]
-
+define scene_3_interaction_2_progress_objects = scene_3_interaction_2_objects
 
 ################################################################################
 ## Scene

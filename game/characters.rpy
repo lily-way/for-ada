@@ -3,7 +3,7 @@
 ################################################################################
 
 define blip_fadeout = 0.05
-define blip_volume = 0.7
+define blip_volume = 1
 
 init python:
 

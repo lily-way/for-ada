@@ -4,7 +4,7 @@
 
 label scene_3_dialogue_1:
 
-    scene bg store at background_fixed
+    scene bg store_night at background_fixed
     with Dissolve(0.5)
 
     show d9 alarmed at sprite_middle, speaking
