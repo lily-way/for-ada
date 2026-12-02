@@ -3,7 +3,11 @@
 ################################################################################
 
 label scene_2_dialogue_3:
-    show bg store_night at background_fixed
+    show expression Composite(
+        (2300, 1200),
+        (0, 0), "bg light_cycle_4",
+        (0, 0), "bg store_night"
+    ) as bg at background_fixed
 
     show headshot_cait focus at headshot_left, speaking
     cait "..."

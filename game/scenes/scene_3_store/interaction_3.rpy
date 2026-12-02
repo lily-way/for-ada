@@ -4,6 +4,41 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg martin_clothed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg martin_clothed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg martin_exposed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg martin_exposed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg martin_exposed_ribcage_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg martin_exposed_ribcage",
+    (0, 0), "bg night_overlay"
+)
+
+image bg martin_exposed_organs_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg martin_exposed_organs",
+    (0, 0), "bg night_overlay"
+)
+
+image bg martin_no_lungs_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg martin_no_lungs",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## State
 ################################################################################
 
@@ -82,7 +117,7 @@ label scene_3_interaction_3:
     scene expression Solid("#000000")
     with Dissolve(0.5)
 
-    scene bg martin_clothed_torso at background_pan
+    scene bg martin_clothed_torso_night at background_pan
     with Dissolve(0.5)
 
     show headshot_cait bloody_focus at headshot_left, speaking
@@ -90,7 +125,7 @@ label scene_3_interaction_3:
 
     hide headshot_cait
 
-    show bg martin_clothed_torso at background_pan
+    show bg martin_clothed_torso_night at background_pan
 
     while not scene_3_interaction_3_clothed_torso_done:
 
@@ -142,7 +177,7 @@ label scene_3_interaction_3:
 
 label scene_3_interaction_3_clothed_torso:
 
-    scene bg martin_exposed_torso at background_pan
+    scene bg martin_exposed_torso_night at background_pan
 
     play sound "audio/sound_effects/tear_fabric.mp3"
 
@@ -153,7 +188,7 @@ label scene_3_interaction_3_clothed_torso:
 
     $ scene_3_interaction_3_clothed_torso_done = True
 
-    show bg martin_exposed_torso at background_pan
+    show bg martin_exposed_torso_night at background_pan
 
     return
 
@@ -164,7 +199,7 @@ label scene_3_interaction_3_clothed_torso:
 
 label scene_3_interaction_3_exposed_torso:
 
-    show bg martin_exposed_torso at background_freeze
+    show bg martin_exposed_torso_night at background_freeze
 
     menu:
 
@@ -172,14 +207,14 @@ label scene_3_interaction_3_exposed_torso:
 
             play sound "audio/sound_effects/chop_meat.mp3"
 
-            scene bg martin_exposed_ribcage at background_pan
+            scene bg martin_exposed_ribcage_night at background_pan
             with Fade(0.3, 1.0, 0.3)
 
             martins_wife "This better not be another one of your practical jokes!"
 
             $ scene_3_interaction_3_exposed_torso_done = True
 
-            show bg martin_exposed_ribcage at background_pan
+            show bg martin_exposed_ribcage_night at background_pan
 
     return
 
@@ -194,7 +229,7 @@ label scene_3_interaction_3_exposed_ribcage:
 
     pause 0.5
 
-    scene bg martin_exposed_organs at background_pan
+    scene bg martin_exposed_organs_night at background_pan
 
     pause 1.0
 
@@ -207,7 +242,7 @@ label scene_3_interaction_3_exposed_ribcage:
 
     $ scene_3_interaction_3_exposed_ribcage_done = True
 
-    show bg martin_exposed_organs at background_pan
+    show bg martin_exposed_organs_night at background_pan
 
     return
 
@@ -222,7 +257,7 @@ label scene_3_interaction_3_exposed_organs:
 
     pause 0.1
 
-    scene bg martin_no_lungs at background_pan
+    scene bg martin_no_lungs_night at background_pan
 
     pause 0.3
 

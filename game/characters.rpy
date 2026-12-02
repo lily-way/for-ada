@@ -3,7 +3,7 @@
 ################################################################################
 
 define blip_fadeout = 0.05
-define blip_volume = 1
+define blip_volume = 2.5
 
 init python:
 
@@ -14,7 +14,7 @@ init python:
         stop_on_mute=True
     )
 
-    def dialogue_blip(event, interact=True, blip=None, blip_delay=0.05, **kwargs):
+    def dialogue_blip(event, interact=True, blip=None, blip_delay=0.05, blip_volume_offset=0.0, **kwargs):
 
         if blip is None:
             return
@@ -29,7 +29,7 @@ init python:
                 channel="blips",
                 loop=True,
                 fadeout=blip_fadeout,
-                relative_volume=blip_volume
+                relative_volume=blip_volume + blip_volume_offset
             )
 
         elif event in ("slow_done", "interact_done", "end"):
@@ -38,18 +38,15 @@ init python:
                 channel="blips",
                 fadeout=blip_fadeout
             )
-
 ################################################################################
 ## Character Colors
 ################################################################################
 
-define cait_color = "#00FFFF"
-define martin_color = "#FFFF00"
-define ada_color = "#FF2C2C"
-define d9_color = "#C4C4C4"
-define martins_wife_color = "#C9A7FF"
-define temp_1_color = "#63D9FF"
-define temp_2_color = "#FF8FA3"
+define cait_color = "#4F6785"
+define martin_color = "#AB923A"
+define ada_color = "#878C53"
+define d9_color = "#AFBABC"
+define martins_wife_color = "#7E6799"
 
 
 ################################################################################
@@ -96,9 +93,9 @@ define martins_wife = Character(
     show_accent_color=martins_wife_color,
     callback=dialogue_blip,
     cb_blip="audio/characters/wife.wav",
-    cb_blip_delay=0.01
+    cb_blip_delay=0.01,
+    cb_blip_volume_offset=0.2
 )
-
 define young_cait = Character(
     "Young Cait",
     who_color=cait_color,

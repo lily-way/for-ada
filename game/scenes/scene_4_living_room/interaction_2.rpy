@@ -236,7 +236,7 @@ label scene_4_interaction_2_d9_neck:
 
     show bg d9_clothed_torso at background_freeze
 
-    play sound "audio/loops/heartbeat_fast.mp3"
+    play sound "audio/loops/heartbeat_fast.mp3" volume 4
     pause 3.0
     stop sound
 

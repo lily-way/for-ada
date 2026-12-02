@@ -3,7 +3,19 @@
 ################################################################################
 
 label scene_4_dialogue_1:
-    scene bg living_room_night at background_fixed
+
+    pause 1.0
+
+    scene expression Solid("#000000")
+    with fade
+    play sound "audio/sound_effects/door_close.mp3"
+    pause 0.8
+
+    scene expression Composite(
+        (2300, 1200),
+        (0, 0), "bg light_cycle_4",
+        (0, 0), "bg living_room_night"
+    ) as bg at background_fixed
     with fade
 
     show headshot_cait bloody_focus at headshot_left, speaking

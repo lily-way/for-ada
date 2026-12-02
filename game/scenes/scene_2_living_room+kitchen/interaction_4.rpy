@@ -13,6 +13,21 @@ default scene_2_interaction_4_armchair_done = False
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+init python:
+
+    def scene_2_interaction_4_background(room):
+
+        return Composite(
+            (2300, 1200),
+            (0, 0), "bg light_cycle_4",
+            (0, 0), "bg {}_night".format(room)
+        )
+
+
+################################################################################
 ## Living Room Interactions
 ################################################################################
 
@@ -116,7 +131,7 @@ label scene_2_interaction_4:
     $ progress_interactions = scene_2_interaction_4_progress_objects
     $ progress_open = False
 
-    scene bg living_room_night at background_pan
+    scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
 
     while not scene_2_interaction_4_door_done:
 
@@ -145,7 +160,7 @@ label scene_2_interaction_4_go_kitchen:
     $ scene_2_interaction_4_room = "kitchen"
     $ progress_interactions = scene_2_interaction_4_progress_objects
 
-    scene bg kitchen_night at background_pan
+    scene expression scene_2_interaction_4_background("kitchen") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 
     return
@@ -156,7 +171,7 @@ label scene_2_interaction_4_go_living_room:
     $ scene_2_interaction_4_room = "living_room"
     $ progress_interactions = scene_2_interaction_4_progress_objects
 
-    scene bg living_room_night at background_pan
+    scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 
     return
@@ -171,7 +186,7 @@ label scene_2_interaction_4_armchair:
     if scene_2_interaction_4_armchair_done:
         return
 
-    show bg living_room_night at background_freeze
+    show expression scene_2_interaction_4_background("living_room") as bg at background_freeze
 
     show headshot_cait sweet at headshot_left, speaking
     cait "Don’t worry, baby…"
@@ -181,7 +196,7 @@ label scene_2_interaction_4_armchair:
 
     $ scene_2_interaction_4_armchair_done = True
 
-    show bg living_room_night at background_pan
+    show expression scene_2_interaction_4_background("living_room") as bg at background_pan
 
     return
 
@@ -192,10 +207,9 @@ label scene_2_interaction_4_armchair:
 
 label scene_2_interaction_4_observation:
 
-    if scene_2_interaction_4_room == "living_room":
-        show bg living_room_night at background_freeze
-    else:
-        show bg kitchen_night at background_freeze
+    show expression scene_2_interaction_4_background(
+        scene_2_interaction_4_room
+    ) as bg at background_freeze
 
     show headshot_cait focus at headshot_left, speaking
     cait "..."
@@ -203,10 +217,9 @@ label scene_2_interaction_4_observation:
 
     hide headshot_cait
 
-    if scene_2_interaction_4_room == "living_room":
-        show bg living_room_night at background_pan
-    else:
-        show bg kitchen_night at background_pan
+    show expression scene_2_interaction_4_background(
+        scene_2_interaction_4_room
+    ) as bg at background_pan
 
     return
 
@@ -220,7 +233,7 @@ label scene_2_interaction_4_door:
     if scene_2_interaction_4_door_done:
         return
 
-    show bg living_room_night at background_freeze
+    show expression scene_2_interaction_4_background("living_room") as bg at background_freeze
 
     show headshot_cait focus at headshot_left, speaking
     cait "(The storm…)"

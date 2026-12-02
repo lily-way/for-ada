@@ -25,7 +25,11 @@ init python:
 
     def scene_4_interaction_1_background(room):
 
-        return renpy.displayable("bg {}_night".format(room))
+        return Composite(
+            (2300, 1200),
+            (0, 0), "bg light_cycle_4",
+            (0, 0), "bg {}_night".format(room)
+        )
 
 
 ################################################################################

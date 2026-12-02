@@ -14,6 +14,11 @@ image bg hospital = "images/backgrounds/hospital.png"
 image bg store_night = "images/backgrounds/Grocery_Night.png"
 image bg kitchen_night = "images/backgrounds/Kitchen_Night.png"
 image bg living_room_night = "images/backgrounds/Living_Room_Night.png"
+image bg night_overlay = Transform(
+    "images/backgrounds/night_overlay.png",
+    alpha=0.3,
+    matrixcolor=BrightnessMatrix(-0.5)
+)
 
 
 ################################################################################
@@ -209,6 +214,7 @@ image bg martin_no_lungs = "images/backgrounds/martin_no_lungs.png"
 
 image bg wife_clothed_torso = "images/backgrounds/wife_clothed_torso.png"
 image bg wife_exposed_torso = "images/backgrounds/wife_exposed_torso.png"
+image bg wife_incision = "images/backgrounds/wife_incision.png"
 image bg wife_exposed_organs = "images/backgrounds/wife_exposed_organs.png"
 image bg wife_no_heart = "images/backgrounds/wife_no_heart.png"
 
