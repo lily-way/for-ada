@@ -176,4 +176,6 @@ label scene_1_interaction_2_register:
 
     $ scene_1_interaction_2_register_done = True
 
+    stop music fadeout 2.0
+
     return

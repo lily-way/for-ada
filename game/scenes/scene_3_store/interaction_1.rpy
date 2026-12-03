@@ -79,7 +79,7 @@ label scene_3_interaction_1:
     $ progress_interactions = scene_3_interaction_1_door_objects
     $ progress_open = False
 
-    play music "audio/loops/rainstorm.mp3" fadein 1.0
+    play music "audio/loops/rainstorm.mp3" fadeout 1.0 fadein 1.0
 
     pause 2.0
 
@@ -145,7 +145,7 @@ label scene_3_interaction_1_door:
 
         "Bang on door":
 
-            play sound "audio/sound_effects/door_bang.mp3"
+            play sound "audio/sound_effects/door_bang.mp3" volume 4
 
             pause 1.0
 
@@ -176,7 +176,7 @@ label scene_3_interaction_1_window:
 
         "Bang on window":
 
-            play sound "audio/sound_effects/window_bang.mp3"
+            play sound "audio/sound_effects/window_bang.mp3" volume 4
 
             pause 1.0
 
@@ -239,8 +239,6 @@ label scene_3_interaction_1_enter_window:
 
     scene expression Solid("#000000")
     with Dissolve(0.5)
-
-    stop music fadeout 1.0
 
     $ scene_3_interaction_1_window_done = True
 

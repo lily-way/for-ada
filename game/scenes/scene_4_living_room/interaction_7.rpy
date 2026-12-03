@@ -47,6 +47,7 @@ label scene_4_interaction_7:
 
     $ progress_interactions = scene_4_interaction_7_objects
     $ progress_open = False
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
 
     scene bg ada_no_organs_night at background_pan
     with Fade(1.0, 2.0, 1.0)

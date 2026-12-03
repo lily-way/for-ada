@@ -103,6 +103,8 @@ label scene_4_interaction_8:
     $ progress_interactions = None
     $ progress_open = False
 
+    $ renpy.music.set_volume(0, 1.0, channel="music")
+
     scene expression scene_4_interaction_4_background() as bg at background_pan
     with Fade(1.0, 2.0, 1.0)
 

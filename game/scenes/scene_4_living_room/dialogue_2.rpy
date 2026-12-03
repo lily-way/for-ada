@@ -32,6 +32,7 @@ label scene_4_dialogue_2:
     "She placed both hands on Ada’s chest in the way she had so many times before."
 
     "Briefly, her chest pulsed with blue light."
+    stop music fadeout 2.0
 
     show headshot_ada sleepy at headshot_right, speaking
     ada "..."
@@ -48,5 +49,7 @@ label scene_4_dialogue_2:
     "Blindly, she grabbed her and pulled her deep into bed."
 
     "Cait’s body relaxed against hers as they drifted into early morning sleep."
+
+    play music "audio/music/acoustic_house.mp3" fadein 1.0
 
     return

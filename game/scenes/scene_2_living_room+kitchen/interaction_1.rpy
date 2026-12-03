@@ -471,6 +471,7 @@ label scene_2_interaction_1_window:
     hide headshot_cait
 
     show headshot_g_13 at headshot_right, speaking
+    play sound "audio/sound_effects/wheekwheekwheekwheek.mp3"
     "G-13" "Wheek! Wheek! Wheek!"
     
     hide headshot_g_13

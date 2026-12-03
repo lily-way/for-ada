@@ -44,7 +44,7 @@ label scene_3_dialogue_4:
     with fade
 
     play sound "audio/loops/drag_body_loop.mp3" loop
-    play music "audio/loops/rainstorm.mp3" loop fadein 2.0
+    play music "audio/loops/rainstorm.mp3" fadein 2.0
 
     pause 3.0
 

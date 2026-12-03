@@ -69,6 +69,7 @@ label scene_4_interaction_5:
 
     $ progress_interactions = scene_4_interaction_5_objects
     $ progress_open = False
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
 
     scene bg ada_healthy_neither_night at background_fixed
     with Fade(1.0, 2.5, 1.0)
