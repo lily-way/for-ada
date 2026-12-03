@@ -289,6 +289,7 @@ label scene_2_interaction_1_armchair:
 
         "Take a nap with Ada":
 
+            $ renpy.music.set_volume(0.25, 1.0, channel="music")
             scene expression Solid("#000000")
             with Fade(0.3, 0.2, 0.3)
 
@@ -320,6 +321,7 @@ label scene_2_interaction_1_armchair:
 
             $ scene_2_interaction_1_armchair_done = True
 
+            $ renpy.music.set_volume(0.75, 1.0, channel="music")
             scene expression scene_2_interaction_1_background("living_room") as bg at background_pan
             with Fade(0.3, 0.2, 0.3)
 
@@ -345,6 +347,7 @@ label scene_2_interaction_1_journal:
 
     hide headshot_cait
 
+    $ renpy.music.set_volume(0.25, 1.0, channel="music")
     scene expression Solid("#000000")
     with Fade(0.3, 0.2, 0.3)
 
@@ -374,6 +377,7 @@ label scene_2_interaction_1_journal:
 
     $ scene_2_interaction_1_journal_done = True
 
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
     scene expression scene_2_interaction_1_background("living_room") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 
@@ -459,6 +463,7 @@ label scene_2_interaction_1_window:
 
     hide headshot_ada
 
+    $ renpy.music.set_volume(0.25, 1.0, channel="music")
     scene expression Solid("#000000")
     with Fade(0.3, 0.2, 0.3)
 
@@ -487,6 +492,7 @@ label scene_2_interaction_1_window:
 
     $ scene_2_interaction_1_window_done = True
 
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
     scene expression scene_2_interaction_1_background("kitchen") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 

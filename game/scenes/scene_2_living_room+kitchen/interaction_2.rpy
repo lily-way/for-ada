@@ -344,6 +344,7 @@ label scene_2_interaction_2_counter:
     if scene_2_interaction_2_counter_done:
         return
 
+    $ renpy.music.set_volume(0.25, 1.0, channel="music")
     scene expression scene_2_interaction_2_countertop() as bg at background_fixed
     with fade
 
@@ -657,5 +658,5 @@ label scene_2_interaction_2_pot:
     hide headshot_cait
 
     $ scene_2_interaction_2_pot_done = True
-
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
     return

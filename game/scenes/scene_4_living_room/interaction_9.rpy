@@ -44,6 +44,7 @@ define scene_4_interaction_9_objects = [
 ################################################################################
 
 label scene_4_interaction_9:
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
 
     $ progress_interactions = scene_4_interaction_9_objects
     $ progress_open = False
@@ -75,7 +76,6 @@ label scene_4_interaction_9_torso:
 
     if scene_4_interaction_9_torso_done:
         return
-    $ renpy.music.set_volume(0.75, 1.0, channel="music")
 
     show bg ada_healthy_lungs_night at background_freeze
 
