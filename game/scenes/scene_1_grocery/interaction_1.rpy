@@ -81,11 +81,10 @@ label scene_1_interaction_1:
     scene bg store at background_pan
 
     "(Use the mouse to look around!)"
-    "(Your cursor will highlight certain objects and people you can inspect.)"
-    "(Click on those things to interact with them!)"
-    "(When your cursor turns bronze, it means the interaction is optional.)"
-    "(If it turns gold, it is mandatory.)"
-    "({b}Press Q{/b} to view how many mandatory and optional interactions you've completed.)"
+    "(Hover over objects and click whenever your cursor changes color.)"
+    "(If your cursor turns bronze, the interaction is optional. If it turns gold, it’s mandatory!)"
+    "({b}Press Q{/b} to see how many mandatory and optional interactions you've completed.)"
+    "(Not sure where to click? {b}Press R{/b} for a hint!)"
     "({b}Warning!{/b} Once you've completed all mandatory interactions, you won't be able to go back.)"
 
     while not (
@@ -100,7 +99,7 @@ label scene_1_interaction_1:
 
         show bg store at background_freeze
 
-        call expression _return
+        call expression _return from _call_expression
 
     $ progress_interactions = None
     $ progress_open = False

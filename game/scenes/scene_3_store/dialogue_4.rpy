@@ -4,7 +4,7 @@
 
 label scene_3_dialogue_4:
 
-    scene bg store at background_fixed
+    scene bg store_night at background_fixed
     with fade
 
     show headshot_cait bloody_focus at headshot_left, speaking

@@ -122,7 +122,7 @@ label scene_3_interaction_1:
 
             call screen interaction_screen(scene_3_interaction_1_broken_window_objects)
 
-        call expression _return
+        call expression _return from _call_expression_12
 
     $ progress_interactions = None
     $ progress_open = False

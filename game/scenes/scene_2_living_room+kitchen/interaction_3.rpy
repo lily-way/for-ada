@@ -68,7 +68,7 @@ label scene_2_interaction_3:
     while not scene_2_interaction_3_armchair_done:
 
         call screen interaction_screen(scene_2_interaction_3_objects)
-        call expression _return
+        call expression _return from _call_expression_10
 
     $ progress_interactions = None
     $ progress_open = False
@@ -120,7 +120,7 @@ label scene_2_interaction_3_armchair:
 
     hide headshot_cait
 
-    play music "audio/loops/heartbeat_fast.mp3" loop
+    play music "audio/loops/heartbeat_fast.mp3" volume 4 loop
 
     "Cait places her hand on Ada’s chest."
     "Her feeble heart beats wildly."
@@ -160,7 +160,7 @@ label scene_2_interaction_3_armchair:
     scene expression Solid("#000000")
     with Dissolve(0.5)
 
-    play music "audio/loops/heartbeat_medium.mp3" loop
+    play music "audio/loops/heartbeat_medium.mp3" volume 4 loop
 
     play sound "audio/human_sounds/cait_breath1.mp3"
 

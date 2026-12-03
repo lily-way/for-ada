@@ -104,7 +104,7 @@ label scene_4_interaction_6:
     $ progress_open = False
 
     scene expression scene_4_interaction_4_background() as bg at background_pan
-    with Fade(0.5, 2.0, 0.5)
+    with Fade(1.0, 2.0, 1.0)
 
     $ progress_interactions = scene_4_interaction_6_file_objects
 
@@ -114,7 +114,7 @@ label scene_4_interaction_6:
             scene_4_interaction_6_file_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_32
 
     $ progress_interactions = scene_4_interaction_6_bed_objects
 
@@ -124,7 +124,7 @@ label scene_4_interaction_6:
             scene_4_interaction_6_bed_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_33
 
     hide headshot_cait
     hide young_ada
@@ -276,6 +276,8 @@ label scene_4_interaction_6_bed:
     show expression scene_4_interaction_4_background() as bg at background_freeze
 
     show young_ada neutral at sprite_right, speaking
+    with Dissolve(0.5)
+
     young_ada "So you’re telling me that we’ve met before, only I don’t remember."
 
     show young_ada neutral at sprite_right, not_speaking

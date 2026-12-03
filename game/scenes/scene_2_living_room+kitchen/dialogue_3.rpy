@@ -3,12 +3,11 @@
 ################################################################################
 
 label scene_2_dialogue_3:
-    scene expression Composite(
+    show expression Composite(
         (2300, 1200),
         (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
+        (0, 0), "bg store_night"
     ) as bg at background_fixed
-    with Dissolve(0.5)
 
     show headshot_cait sob at headshot_left, speaking
     cait "..."

@@ -148,7 +148,6 @@ screen say(who, what, accent_color=gui.accent_color):
 
             fixed:
 
-                # Top border
                 add Solid(accent_color):
                     xpos 0
                     ypos 0
@@ -156,7 +155,6 @@ screen say(who, what, accent_color=gui.accent_color):
                     ysize 2
 
 
-                # Left character accent
                 add Solid(accent_color):
                     xpos 0
                     ypos 0
@@ -164,7 +162,6 @@ screen say(who, what, accent_color=gui.accent_color):
                     ysize gui.textbox_height
 
 
-                # Small character accent
                 add Solid(accent_color):
                     xpos 18
                     ypos 18
@@ -172,7 +169,6 @@ screen say(who, what, accent_color=gui.accent_color):
                     ysize 3
 
 
-                # Character name
                 if who is not None:
 
                     text who:
@@ -184,7 +180,6 @@ screen say(who, what, accent_color=gui.accent_color):
                         size gui.name_text_size
 
 
-                # Dialogue
                 text what:
                     id "what"
 
@@ -197,7 +192,6 @@ screen say(who, what, accent_color=gui.accent_color):
                     color gui.text_color
 
 
-                # Bottom
                 add Solid(accent_color):
                     xpos gui.dialogue_padding_x
                     ypos gui.textbox_height - 32
@@ -206,7 +200,6 @@ screen say(who, what, accent_color=gui.accent_color):
                     ysize 1
 
 
-                # Continue indicator
                 text "◇":
                     xpos gui.textbox_width - 55
                     ypos gui.textbox_height - 53
@@ -1266,6 +1259,14 @@ screen help():
 
 
 screen keyboard_help():
+
+    hbox:
+        label _("Q")
+        text _("View mandatory and optional interaction progress.")
+
+    hbox:
+        label _("R")
+        text _("Highlight available interactions.")
 
     hbox:
         label _("Enter")

@@ -98,13 +98,7 @@ define scene_3_interaction_2_objects = [
 ## Progress Interactions
 ################################################################################
 
-define scene_3_interaction_2_progress_objects = [
-    scene_3_interaction_2_objects[0],
-    scene_3_interaction_2_objects[2],
-    scene_3_interaction_2_objects[4],
-    scene_3_interaction_2_objects[6]
-]
-
+define scene_3_interaction_2_progress_objects = scene_3_interaction_2_objects
 
 ################################################################################
 ## Scene
@@ -124,7 +118,7 @@ label scene_3_interaction_2:
     while not scene_3_interaction_2_neck_done:
 
         call screen interaction_screen(scene_3_interaction_2_objects)
-        call expression _return
+        call expression _return from _call_expression_13
 
     $ progress_interactions = None
     $ progress_open = False

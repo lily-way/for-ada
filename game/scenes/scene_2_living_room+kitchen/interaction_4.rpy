@@ -13,6 +13,21 @@ default scene_2_interaction_4_armchair_done = False
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+init python:
+
+    def scene_2_interaction_4_background(room):
+
+        return Composite(
+            (2300, 1200),
+            (0, 0), "bg light_cycle_4",
+            (0, 0), "bg {}_night".format(room)
+        )
+
+
+################################################################################
 ## Living Room Interactions
 ################################################################################
 
@@ -97,42 +112,32 @@ define scene_2_interaction_4_kitchen_objects = [
 
 
 ################################################################################
-## Progress Interactions
-################################################################################
-
-define scene_2_interaction_4_progress_objects = [
-    scene_2_interaction_4_living_room_objects[0],
-    scene_2_interaction_4_living_room_objects[3]
-]
-
-
-################################################################################
 ## Scene
 ################################################################################
 
 label scene_2_interaction_4:
 
     $ scene_2_interaction_4_room = "living_room"
-    $ progress_interactions = scene_2_interaction_4_progress_objects
+    $ progress_interactions = scene_2_interaction_4_living_room_objects
     $ progress_open = False
 
-    scene expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
-    ) as bg at background_pan
+    scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
 
     while not scene_2_interaction_4_door_done:
 
         if scene_2_interaction_4_room == "living_room":
 
-            call screen interaction_screen(scene_2_interaction_4_living_room_objects)
+            call screen interaction_screen(
+                scene_2_interaction_4_living_room_objects
+            )
 
         elif scene_2_interaction_4_room == "kitchen":
 
-            call screen interaction_screen(scene_2_interaction_4_kitchen_objects)
+            call screen interaction_screen(
+                scene_2_interaction_4_kitchen_objects
+            )
 
-        call expression _return
+        call expression _return from _call_expression_11
 
     $ progress_interactions = None
     $ progress_open = False
@@ -149,11 +154,7 @@ label scene_2_interaction_4_go_kitchen:
     $ scene_2_interaction_4_room = "kitchen"
     $ progress_interactions = scene_2_interaction_4_kitchen_objects
 
-    scene expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg kitchen"
-    ) as bg at background_pan
+    scene expression scene_2_interaction_4_background("kitchen") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 
     return
@@ -162,16 +163,13 @@ label scene_2_interaction_4_go_kitchen:
 label scene_2_interaction_4_go_living_room:
 
     $ scene_2_interaction_4_room = "living_room"
-    $ progress_interactions = scene_2_interaction_4_progress_objects
+    $ progress_interactions = scene_2_interaction_4_living_room_objects
 
-    scene expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
-    ) as bg at background_pan
+    scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
 
     return
+
 
 ################################################################################
 ## Optional Observation - Armchair
@@ -182,11 +180,7 @@ label scene_2_interaction_4_armchair:
     if scene_2_interaction_4_armchair_done:
         return
 
-    show expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
-    ) as bg at background_freeze
+    show expression scene_2_interaction_4_background("living_room") as bg at background_freeze
 
     show headshot_cait sweet at headshot_left, speaking
     cait "Don’t worry, baby…"
@@ -196,11 +190,7 @@ label scene_2_interaction_4_armchair:
 
     $ scene_2_interaction_4_armchair_done = True
 
-    show expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
-    ) as bg at background_pan
+    show expression scene_2_interaction_4_background("living_room") as bg at background_pan
 
     return
 
@@ -211,18 +201,9 @@ label scene_2_interaction_4_armchair:
 
 label scene_2_interaction_4_observation:
 
-    if scene_2_interaction_4_room == "living_room":
-        show expression Composite(
-            (2300, 1200),
-            (0, 0), "bg light_cycle_4",
-            (0, 0), "bg living_room"
-        ) as bg at background_freeze
-    else:
-        show expression Composite(
-            (2300, 1200),
-            (0, 0), "bg light_cycle_4",
-            (0, 0), "bg kitchen"
-        ) as bg at background_freeze
+    show expression scene_2_interaction_4_background(
+        scene_2_interaction_4_room
+    ) as bg at background_freeze
 
     show headshot_cait focus at headshot_left, speaking
     cait "..."
@@ -230,18 +211,9 @@ label scene_2_interaction_4_observation:
 
     hide headshot_cait
 
-    if scene_2_interaction_4_room == "living_room":
-        show expression Composite(
-            (2300, 1200),
-            (0, 0), "bg light_cycle_4",
-            (0, 0), "bg living_room"
-        ) as bg at background_pan
-    else:
-        show expression Composite(
-            (2300, 1200),
-            (0, 0), "bg light_cycle_4",
-            (0, 0), "bg kitchen"
-        ) as bg at background_pan
+    show expression scene_2_interaction_4_background(
+        scene_2_interaction_4_room
+    ) as bg at background_pan
 
     return
 
@@ -255,11 +227,7 @@ label scene_2_interaction_4_door:
     if scene_2_interaction_4_door_done:
         return
 
-    show expression Composite(
-        (2300, 1200),
-        (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
-    ) as bg at background_freeze
+    show expression scene_2_interaction_4_background("living_room") as bg at background_freeze
 
     show headshot_cait sob at headshot_left, speaking
     cait "(The storm…)"

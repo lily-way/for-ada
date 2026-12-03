@@ -28,7 +28,7 @@ init python:
         return Composite(
             (2300, 1200),
             (0, 0), "bg light_cycle_4",
-            (0, 0), "bg {}".format(room)
+            (0, 0), "bg {}_night".format(room)
         )
 
 
@@ -159,7 +159,7 @@ label scene_4_interaction_1:
                 scene_4_interaction_1_kitchen_objects
             )
 
-        call expression _return
+        call expression _return from _call_expression_21
 
     $ progress_interactions = None
     $ progress_open = False
@@ -177,32 +177,32 @@ label scene_4_interaction_1_go_to_kitchen:
 
         show expression scene_4_interaction_1_background("living_room") as bg at background_freeze
 
-        call single_blur
+        call single_blur from _call_single_blur_3
 
         show headshot_cait bloody_pissed at headshot_left, speaking
         cait "(Ugh!)"
 
         hide headshot_cait
 
-        call single_blur
+        call single_blur from _call_single_blur_4
 
         show headshot_cait bloody_pissed at headshot_left, speaking
         cait "(Stay focused!)"
 
         hide headshot_cait
 
-        call single_blur
+        call single_blur from _call_single_blur_5
 
         menu:
 
             "Remember…":
-                call scene_4_memory_next
+                call scene_4_memory_next from _call_scene_4_memory_next
 
             "Stay focused":
                 pass
 
             "Remember…":
-                call scene_4_memory_next
+                call scene_4_memory_next from _call_scene_4_memory_next_1
 
         $ scene_4_interaction_1_kitchen_door_done = True
 

@@ -216,12 +216,7 @@ define scene_2_interaction_2_pot_objects = [
 ## Progress Interactions
 ################################################################################
 
-define scene_2_interaction_2_kitchen_progress_objects = [
-    scene_2_interaction_2_objects[0],
-    scene_2_interaction_2_objects[3],
-    scene_2_interaction_2_objects[4]
-]
-
+define scene_2_interaction_2_kitchen_progress_objects = scene_2_interaction_2_objects
 
 define scene_2_interaction_2_vegetable_progress_objects = (
     scene_2_interaction_2_apiaceae_objects
@@ -258,7 +253,7 @@ label scene_2_interaction_2:
     while not scene_2_interaction_2_counter_done:
 
         call screen interaction_screen(scene_2_interaction_2_objects)
-        call expression _return
+        call expression _return from _call_expression_3
 
     $ progress_interactions = None
     $ progress_open = False
@@ -364,23 +359,23 @@ label scene_2_interaction_2_counter:
         show expression scene_2_interaction_2_countertop() as bg at background_pan
 
         call screen interaction_screen(scene_2_interaction_2_menu_card_objects)
-        call expression _return
+        call expression _return from _call_expression_4
 
         menu:
 
             "Vegetables" if not scene_2_interaction_2_vegetables_done:
                 show expression scene_2_interaction_2_countertop() as bg at background_pan
-                call scene_2_interaction_2_vegetables
+                call scene_2_interaction_2_vegetables from _call_scene_2_interaction_2_vegetables
                 jump .ingredient_menu
 
             "Soup stock" if not scene_2_interaction_2_broth_done:
                 show expression scene_2_interaction_2_countertop() as bg at background_pan
-                call scene_2_interaction_2_broth
+                call scene_2_interaction_2_broth from _call_scene_2_interaction_2_broth
                 jump .ingredient_menu
 
             "G-13 carcass" if not scene_2_interaction_2_rabbit_done:
                 show expression scene_2_interaction_2_countertop() as bg at background_pan
-                call scene_2_interaction_2_rabbit
+                call scene_2_interaction_2_rabbit from _call_scene_2_interaction_2_rabbit
                 jump .ingredient_menu
 
     label .close_pot:
@@ -392,7 +387,7 @@ label scene_2_interaction_2_counter:
         while not scene_2_interaction_2_pot_done:
 
             call screen interaction_screen(scene_2_interaction_2_pot_objects)
-            call expression _return
+            call expression _return from _call_expression_5
 
         $ scene_2_interaction_2_counter_done = True
 
@@ -425,7 +420,7 @@ label scene_2_interaction_2_rabbit:
     ) as bg at background_pan
 
     call screen interaction_screen(scene_2_interaction_2_rabbit_objects)
-    call expression _return
+    call expression _return from _call_expression_6
 
     return
 
@@ -452,7 +447,7 @@ label scene_2_interaction_2_rabbit_cut:
             with Fade(0.3, 1.0, 0.3)
 
             call screen interaction_screen(scene_2_interaction_2_rabbit_cut_objects)
-            call expression _return
+            call expression _return from _call_expression_7
 
     return
 
@@ -510,7 +505,7 @@ label scene_2_interaction_2_vegetables:
             $ vegetable_interactions += scene_2_interaction_2_crucifer_objects
 
         call screen interaction_screen(vegetable_interactions)
-        call expression _return
+        call expression _return from _call_expression_8
 
     $ progress_interactions = scene_2_interaction_2_vegetables_cut_objects
 
@@ -520,7 +515,7 @@ label scene_2_interaction_2_vegetables:
     ) as bg at background_pan
 
     call screen interaction_screen(scene_2_interaction_2_vegetables_cut_objects)
-    call expression _return
+    call expression _return from _call_expression_9
 
     return
 

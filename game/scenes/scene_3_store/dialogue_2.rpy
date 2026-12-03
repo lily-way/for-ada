@@ -6,7 +6,7 @@ label scene_3_dialogue_2:
 
     hide D9_eye_whites
 
-    scene bg interior_grocery_store_night at background_fixed
+    scene bg store_night at background_fixed
     with fade
 
     show headshot_cait focus at headshot_left, speaking

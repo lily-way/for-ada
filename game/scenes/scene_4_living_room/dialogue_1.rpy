@@ -3,10 +3,18 @@
 ################################################################################
 
 label scene_4_dialogue_1:
+
+    pause 1.0
+
+    scene expression Solid("#000000")
+    with fade
+    play sound "audio/sound_effects/door_close.mp3"
+    pause 0.8
+
     scene expression Composite(
         (2300, 1200),
         (0, 0), "bg light_cycle_4",
-        (0, 0), "bg living_room"
+        (0, 0), "bg living_room_night"
     ) as bg at background_fixed
     with fade
 
@@ -22,21 +30,21 @@ label scene_4_dialogue_1:
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur
 
     show headshot_cait bloody_pissed at headshot_left, speaking
     cait "(Ugh…)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_1
 
     show headshot_cait bloody_pissed at headshot_left, speaking
     cait "(I can’t get distracted…)"
 
     hide headshot_cait
 
-    call single_blur
+    call single_blur from _call_single_blur_2
 
     show headshot_cait bloody_pissed at headshot_left, speaking
     cait "(Not now…)"

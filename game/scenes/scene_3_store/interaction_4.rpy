@@ -4,11 +4,47 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg wife_clothed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg wife_clothed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg wife_exposed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg wife_exposed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg wife_incision_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg wife_incision",
+    (0, 0), "bg night_overlay"
+)
+
+image bg wife_exposed_organs_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg wife_exposed_organs",
+    (0, 0), "bg night_overlay"
+)
+
+image bg wife_no_heart_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg wife_no_heart",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## State
 ################################################################################
 
 default scene_3_interaction_4_clothed_torso_done = False
 default scene_3_interaction_4_exposed_torso_done = False
+default scene_3_interaction_4_incision_done = False
 default scene_3_interaction_4_exposed_organs_done = False
 
 
@@ -42,6 +78,19 @@ define scene_3_interaction_4_exposed_torso_objects = [
 
 ]
 
+define scene_3_interaction_4_incision_objects = [
+
+    Interaction(
+        name="wife_incision",
+        interaction_type="interact",
+        area=(829, 211, 619, 891),
+        action="scene_3_interaction_4_incision",
+        completed="scene_3_interaction_4_incision_done",
+        mandatory=True
+    ),
+
+]
+
 define scene_3_interaction_4_exposed_organs_objects = [
 
     Interaction(
@@ -62,7 +111,10 @@ define scene_3_interaction_4_exposed_organs_objects = [
 
 label scene_3_interaction_4:
 
-    scene bg wife_clothed_torso at background_pan
+    $ progress_interactions = scene_3_interaction_4_clothed_torso_objects
+    $ progress_open = False
+
+    scene bg wife_clothed_torso_night at background_pan
     with fade
 
     show headshot_cait bloody_focus at headshot_left, speaking
@@ -70,7 +122,7 @@ label scene_3_interaction_4:
 
     hide headshot_cait
 
-    $ progress_interactions = scene_3_interaction_4_clothed_torso_objects
+    show bg wife_clothed_torso_night at background_pan
 
     while not scene_3_interaction_4_clothed_torso_done:
 
@@ -78,7 +130,7 @@ label scene_3_interaction_4:
             scene_3_interaction_4_clothed_torso_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_18
 
     $ progress_interactions = scene_3_interaction_4_exposed_torso_objects
 
@@ -88,7 +140,17 @@ label scene_3_interaction_4:
             scene_3_interaction_4_exposed_torso_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_19
+
+    $ progress_interactions = scene_3_interaction_4_incision_objects
+
+    while not scene_3_interaction_4_incision_done:
+
+        call screen interaction_screen(
+            scene_3_interaction_4_incision_objects
+        )
+
+        call expression _return from _call_scene_3_interaction_4_incision_expression
 
     $ progress_interactions = scene_3_interaction_4_exposed_organs_objects
 
@@ -98,7 +160,7 @@ label scene_3_interaction_4:
             scene_3_interaction_4_exposed_organs_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_20
 
     $ progress_interactions = None
     $ progress_open = False
@@ -107,96 +169,100 @@ label scene_3_interaction_4:
 
 
 ################################################################################
-## Wife - Clothed Torso
+## Mandatory Interaction - Clothed Torso
 ################################################################################
 
 label scene_3_interaction_4_clothed_torso:
 
-    if scene_3_interaction_4_clothed_torso_done:
-        return
+    scene bg wife_exposed_torso_night at background_pan
 
-    show bg wife_clothed_torso at background_freeze
+    play sound "audio/sound_effects/tear_fabric.mp3"
 
-    menu:
+    pause 0.5
 
-        "Cut through clothing":
+    $ scene_3_interaction_4_clothed_torso_done = True
 
-            play sound "audio/sound_effects/tear_fabric.mp3"
-
-            pause 0.5
-
-            scene bg wife_exposed_torso at background_pan
-
-            $ scene_3_interaction_4_clothed_torso_done = True
+    show bg wife_exposed_torso_night at background_pan
 
     return
 
 
 ################################################################################
-## Wife - Exposed Torso
+## Mandatory Interaction - Exposed Torso
 ################################################################################
 
 label scene_3_interaction_4_exposed_torso:
 
-    if scene_3_interaction_4_exposed_torso_done:
-        return
-
-    show bg wife_exposed_torso at background_freeze
+    show bg wife_exposed_torso_night at background_freeze
 
     menu:
 
-        "Open chest cavity":
+        "Butcher Martin's wife":
 
             play sound "audio/sound_effects/chop_meat.mp3"
 
-            scene bg wife_exposed_organs at background_pan
+            scene bg wife_incision_night at background_pan
             with Fade(0.3, 1.0, 0.3)
 
-            show headshot_cait bloody_focus at headshot_left, speaking
-            cait "(A brand-new heart.)"
-
-            cait "(Just like Martin said.)"
-
-            hide headshot_cait
-
             $ scene_3_interaction_4_exposed_torso_done = True
+
+            show bg wife_incision_night at background_pan
 
     return
 
 
 ################################################################################
-## Wife - Exposed Organs
+## Mandatory Interaction - Incision
+################################################################################
+
+label scene_3_interaction_4_incision:
+
+    play sound "audio/sound_effects/skin_peel.mp3"
+
+    pause 0.5
+
+    scene bg wife_exposed_organs_night at background_pan
+
+    pause 1.0
+
+    show headshot_cait bloody_focus at headshot_left, speaking
+    cait "(A brand-new heart.)"
+
+    cait "(Just like Martin said.)"
+
+    hide headshot_cait
+
+    $ scene_3_interaction_4_incision_done = True
+
+    show bg wife_exposed_organs_night at background_pan
+
+    return
+
+
+################################################################################
+## Mandatory Interaction - Exposed Organs
 ################################################################################
 
 label scene_3_interaction_4_exposed_organs:
 
-    if scene_3_interaction_4_exposed_organs_done:
-        return
+    play sound "audio/sound_effects/organ_removal.mp3"
 
-    show bg wife_exposed_organs at background_freeze
+    pause 0.1
+
+    scene bg wife_no_heart_night at background_freeze
+
+    pause 0.3
 
     menu:
 
-        "Take heart":
+        "Place heart in cooler":
 
-            pause 0.1
+            play sound "audio/sound_effects/gas_release.mp3"
 
-            play sound "audio/sound_effects/organ_removal.mp3"
+            pause 1.0
 
-            pause 0.3
+            show bg wife_no_heart_night at background_pan
 
-            scene bg wife_no_heart at background_freeze
-
-            menu:
-
-                "Place heart in cooler":
-
-                    play sound "audio/sound_effects/gas_release.mp3"
-    
-                    pause 1.0
-
-                    show bg wife_no_heart at background_pan
-
-                    $ scene_3_interaction_4_exposed_organs_done = True
+            $ scene_3_interaction_4_exposed_organs_done = True
 
     return

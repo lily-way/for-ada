@@ -88,11 +88,25 @@ define scene_4_interaction_4_objects = [
 
 label scene_4_interaction_4:
 
+    scene expression Solid("#000000")
+
+    pause 2.0
+
+    show expression Text("20 years ago", size=100, color="#FFFFFF") as chapter_title:
+        xalign 0.5
+        yalign 0.5
+    with fade
+
+    pause 3.0
+
+    scene expression Solid("#000000")
+    with fade
+
     $ progress_interactions = scene_4_interaction_4_objects
     $ progress_open = False
 
     scene expression scene_4_interaction_4_background() as bg at background_pan
-    with Fade(0.5, 2.0, 0.5)
+    with fade
 
     while not scene_4_interaction_4_file_done:
 
@@ -100,7 +114,7 @@ label scene_4_interaction_4:
             scene_4_interaction_4_objects
         )
 
-        call expression _return
+        call expression _return from _call_expression_30
 
     hide headshot_cait
 
