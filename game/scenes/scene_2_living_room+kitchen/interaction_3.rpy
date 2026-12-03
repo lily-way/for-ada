@@ -85,6 +85,8 @@ label scene_2_interaction_3_armchair:
     if scene_2_interaction_3_armchair_done:
         return
 
+    stop music fadeout 2.0
+
     show expression Composite(
         (2300, 1200),
         (0, 0), "bg light_cycle_3",
@@ -189,5 +191,7 @@ label scene_2_interaction_3_armchair:
     pause 6.0
 
     $ scene_2_interaction_3_armchair_done = True
+
+    play music "audio/loops/rainstorm.mp3" volume 0.25 fadein 2.0
 
     return

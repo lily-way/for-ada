@@ -4,6 +4,8 @@
 
 label scene_3_dialogue_1:
 
+    play music "audio/loops/rainstorm.mp3" volume 0.25 fadeout 1.0 fadein 1.0
+
     scene bg store_night at background_fixed
     with Dissolve(0.5)
 

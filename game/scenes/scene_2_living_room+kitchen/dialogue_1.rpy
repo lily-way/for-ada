@@ -12,6 +12,8 @@ label scene_2_dialogue_1:
     play sound "audio/sound_effects/door_close.mp3"
     pause 0.8
 
+    play music "audio/music/acoustic_house.mp3" volume 0.75 fadein 1.0
+
     scene expression Composite(
         (2300, 1200),
         (0, 0), "bg light_cycle_0",

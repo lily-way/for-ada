@@ -22,6 +22,8 @@ label scene_1_dialogue_1:
 
     pause 2.0
 
+    play music "audio/music/mbira.mp3" fadein 2.0
+
     scene bg store at background_fixed
     with fade
 

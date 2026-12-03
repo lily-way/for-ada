@@ -473,7 +473,6 @@ label scene_2_interaction_1_window:
     show headshot_g_13 at headshot_right, speaking
     play sound "audio/sound_effects/wheekwheekwheekwheek.mp3"
     "G-13" "Wheek! Wheek! Wheek!"
-    pause 1.0
     
     hide headshot_g_13
 
