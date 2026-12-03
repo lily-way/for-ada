@@ -104,7 +104,7 @@ screen interaction_progress_overlay():
 
         key "K_q" action Function(toggle_progress)
 
-        key "K_t" action If(
+        key "K_r" action If(
             not highlight_active,
             SetVariable("highlight_active", True),
             NullAction()

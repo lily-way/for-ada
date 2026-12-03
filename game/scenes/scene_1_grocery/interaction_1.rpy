@@ -245,7 +245,10 @@ label scene_1_interaction_1_soup:
     martin "D9?! Chicken stock!!"
 
     hide headshot_martin
+    with None
+
     show d9 neutral at sprite_middle, speaking
+    with Dissolve(0.5)
 
     "A slim android emerges from the back of the store, carrying a few large jars of bone broth."
 

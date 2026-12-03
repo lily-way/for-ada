@@ -25,10 +25,10 @@ label scene_1_dialogue_1:
     scene bg store at background_fixed
     with fade
 
-    martin "There she is! My favorite recluse!"
-
     show martin neutral at sprite_middle(y=45), speaking
-    with fade
+    with Dissolve(0.5)
+
+    martin "There she is! My favorite recluse!"
     martin "It's good to see you, Cait."
 
     show martin neutral at sprite_middle(y=45), not_speaking

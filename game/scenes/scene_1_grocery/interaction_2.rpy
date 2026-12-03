@@ -79,8 +79,10 @@ label scene_1_interaction_2_stairs:
         return
 
     show bg store at background_freeze
+    with None
 
     show d9 neutral at sprite_middle, not_speaking
+    with Dissolve(0.5)
 
     show headshot_cait focus at headshot_left, speaking
     cait "..."
@@ -162,7 +164,11 @@ label scene_1_interaction_2_register:
     cait "Good day to you as well, D9."
 
     hide headshot_cait
+    with None
+
     show d9 neutral at sprite_middle, speaking
+    with Dissolve(0.5)
+
     d9 "..."
 
     hide d9
