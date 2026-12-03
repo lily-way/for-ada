@@ -197,6 +197,8 @@ label end_credits:
     hide screen credit_slide
     with credit_fade
 
+    stop music fadeout
+
 
     ############################################################################
     ## End

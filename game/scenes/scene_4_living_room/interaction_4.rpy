@@ -92,6 +92,9 @@ label scene_4_interaction_4:
 
     pause 2.0
 
+    $ renpy.music.set_volume(0, 1.0, channel="music")
+
+
     show expression Text("20 years ago", size=100, color="#FFFFFF") as chapter_title:
         xalign 0.5
         yalign 0.5

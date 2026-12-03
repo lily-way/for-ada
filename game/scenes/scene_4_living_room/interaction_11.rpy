@@ -103,6 +103,7 @@ label scene_4_interaction_11_torso:
 
     if scene_4_interaction_11_torso_done:
         return
+    $ renpy.music.set_volume(0.75, 1.0, channel="music")
 
     show bg ada_healthy_both_night at background_freeze
 
