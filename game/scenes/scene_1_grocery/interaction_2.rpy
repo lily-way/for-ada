@@ -115,6 +115,7 @@ label scene_1_interaction_2_stairs:
     d9 "..."
 
     hide d9
+    with Dissolve(0.5)
 
     $ scene_1_interaction_2_stairs_done = True
 

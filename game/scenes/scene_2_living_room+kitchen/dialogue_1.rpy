@@ -19,7 +19,7 @@ label scene_2_dialogue_1:
         (0, 0), "bg light_cycle_0",
         (0, 0), "bg living_room"
     ) as bg at background_fixed
-    with fade
+    with Fade(1.0, 2.0, 1.0)
 
     show headshot_cait smile at headshot_left, speaking
     cait "Ada? Are you awake?"

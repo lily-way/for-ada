@@ -72,7 +72,7 @@ label scene_4_interaction_5:
     $ progress_open = False
 
     scene bg ada_healthy_neither_night at background_fixed
-    with Fade(1.0, 2.0, 1.0)
+    with Fade(1.0, 2.5, 1.0)
 
     show headshot_cait bloody_worry at headshot_left, speaking
     cait "What a horrible night…"

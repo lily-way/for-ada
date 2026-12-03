@@ -7,7 +7,7 @@ label scene_4_dialogue_1:
     pause 1.0
 
     scene expression Solid("#000000")
-    with fade
+    with Fade(1.0, 2.0, 1.0)
     play sound "audio/sound_effects/door_close.mp3"
     pause 0.8
 

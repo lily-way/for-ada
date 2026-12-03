@@ -354,10 +354,10 @@ label scene_4_interaction_2_d9_clothed:
 
     show bg d9_exposed_torso_night at background_freeze
 
-    show headshot_cait bloody_focus at headshot_left, speaking
-    cait "(Liquid-access ports aren’t always in standard locations.)"
+    # show headshot_cait bloody_focus at headshot_left, speaking
+    # cait "(Liquid-access ports aren’t always in standard locations.)"
 
-    cait "(I’ll need to find each of D9’s and pump her biofluids to Ada.)"
+    # cait "(I’ll need to find each of D9’s and pump her biofluids to Ada.)"
 
     show headshot_cait bloody_worry at headshot_left, speaking
     cait "(There’s not enough fluid for each of them…)"

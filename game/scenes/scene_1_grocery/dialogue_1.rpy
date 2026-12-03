@@ -28,8 +28,10 @@ label scene_1_dialogue_1:
     with fade
 
     show martin neutral at sprite_middle(y=45), speaking
-    with Dissolve(0.5)
+    with Dissolve(1.0)
 
+    pause 1.0
+    
     martin "There she is! My favorite recluse!"
     martin "It's good to see you, Cait."
 
