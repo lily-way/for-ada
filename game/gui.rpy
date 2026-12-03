@@ -55,7 +55,26 @@ define gui.title_text_size = 75
 
 ## Main and Game Menus #########################################################
 
-define gui.main_menu_background = "gui/main_menu.png"
+image rotating_title_cards:
+
+    "gui/title_cards/title_card_1.png"
+    pause 2.0
+
+    "gui/title_cards/title_card_2.png"
+    pause 0.08
+
+    "gui/title_cards/title_card_3.png"
+    pause 0.08
+
+    "gui/title_cards/title_card_4.png"
+    pause 0.08
+
+    repeat
+
+
+define gui.main_menu_background = "rotating_title_cards"
+
+define gui.main_menu_background = "rotating_title_cards"
 define gui.game_menu_background = "gui/game_menu.png"
 
 
