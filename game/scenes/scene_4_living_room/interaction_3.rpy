@@ -4,6 +4,29 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg ada_hand_1_night = Composite(
+    (2300, 1913),
+    (0, 0), "bg ada_hand_1",
+    (0, 0), Transform("bg night_overlay", xysize=(2300, 1913))
+)
+
+image bg ada_hand_2_night = Composite(
+    (2300, 1913),
+    (0, 0), "bg ada_hand_2",
+    (0, 0), Transform("bg night_overlay", xysize=(2300, 1913))
+)
+
+image bg ada_healthy_neither_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_healthy_neither",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## Camera
 ################################################################################
 
@@ -24,7 +47,7 @@ label scene_4_interaction_3:
     $ progress_interactions = None
     $ progress_open = False
 
-    scene bg ada_hand_1 at background_fixed
+    scene bg ada_hand_1_night at background_fixed
     with Fade(1.0, 2.0, 1.0)
 
     show headshot_cait bloody_sweet at headshot_left, speaking
@@ -45,7 +68,7 @@ label scene_4_interaction_3:
 
     pause 0.5
 
-    scene bg ada_hand_2 at background_fixed
+    scene bg ada_hand_2_night at background_fixed
     with fade
 
     call single_blur from _call_single_blur_15
@@ -69,7 +92,7 @@ label scene_4_interaction_3:
         "REMEMBER.":
             call scene_4_memory_next from _call_scene_4_memory_next_8
 
-    scene bg ada_hand_2 at background_fixed
+    scene bg ada_hand_2_night at background_fixed
     with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking
@@ -86,13 +109,13 @@ label scene_4_interaction_3:
         "Fix Ada":
             pass
 
-    scene bg ada_hand_2 at scene_4_interaction_3_pan_down
+    show bg ada_hand_2_night at scene_4_interaction_3_pan_down
 
     play sound "audio/sound_effects/skin_peel.mp3"
 
     pause 0.5
 
-    scene bg ada_healthy_neither at background_fixed
+    scene bg ada_healthy_neither_night at background_fixed
     with fade
 
     show headshot_cait bloody_worry at headshot_left, speaking

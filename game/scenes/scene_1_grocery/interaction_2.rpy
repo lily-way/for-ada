@@ -47,7 +47,7 @@ label scene_1_interaction_2:
     $ progress_interactions = scene_1_interaction_2_objects
     $ progress_open = False
 
-    show bg store at background_freeze
+    scene bg store at background_freeze
 
     show headshot_cait focus at headshot_left, speaking
     cait "(That's everything I needed for dinner tonight. I should talk to Martin to check out.)"

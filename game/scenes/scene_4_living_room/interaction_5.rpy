@@ -4,6 +4,29 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg ada_no_organs_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_no_organs",
+    (0, 0), "bg night_overlay"
+)
+
+image bg ada_no_heart_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_no_heart",
+    (0, 0), "bg night_overlay"
+)
+
+image bg ada_no_lungs_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_no_lungs",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## State
 ################################################################################
 
@@ -47,7 +70,7 @@ label scene_4_interaction_5:
     $ progress_interactions = scene_4_interaction_5_objects
     $ progress_open = False
 
-    scene bg ada_healthy_neither at background_fixed
+    scene bg ada_healthy_neither_night at background_fixed
     with Fade(1.0, 2.0, 1.0)
 
     show headshot_cait bloody_worry at headshot_left, speaking
@@ -62,7 +85,7 @@ label scene_4_interaction_5:
 
     hide headshot_cait
 
-    show bg ada_healthy_neither at background_pan
+    show bg ada_healthy_neither_night at background_pan
 
     while not (
         scene_4_interaction_5_heart_done
@@ -124,7 +147,7 @@ label scene_4_interaction_5_update_background:
         and scene_4_interaction_5_lungs_done
     ):
 
-        show bg ada_no_organs at background_pan
+        show bg ada_no_organs_night at background_pan
 
         with None
 
@@ -132,10 +155,10 @@ label scene_4_interaction_5_update_background:
 
     elif scene_4_interaction_5_heart_done:
 
-        show bg ada_no_heart at background_pan
+        show bg ada_no_heart_night at background_pan
 
     elif scene_4_interaction_5_lungs_done:
 
-        show bg ada_no_lungs at background_pan
+        show bg ada_no_lungs_night at background_pan
 
     return

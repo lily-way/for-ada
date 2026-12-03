@@ -722,8 +722,6 @@ label scene_2_interaction_1_mystery_novels:
 
 label scene_2_interaction_1_radio:
 
-    $ scene_2_interaction_1_radio_done = True
-
     show expression scene_2_interaction_1_background("living_room") as bg at background_freeze
 
     if not scene_2_interaction_1_radio_intro_done:
@@ -740,6 +738,11 @@ label scene_2_interaction_1_radio:
         $ scene_2_interaction_1_radio_intro_done = True
 
     while True:
+        $ scene_2_interaction_1_radio_done = (
+            scene_2_interaction_1_radio_965_done
+            and scene_2_interaction_1_radio_1051_done
+            and scene_2_interaction_1_radio_1070_done
+        )
 
         menu:
 
@@ -762,7 +765,6 @@ label scene_2_interaction_1_radio:
                 show expression scene_2_interaction_1_background("living_room") as bg at background_pan
 
                 return
-
 
 ################################################################################
 ## Radio - Channel 96.5
@@ -1182,21 +1184,6 @@ label scene_2_interaction_1_radio_transportation:
     hide headshot_ada
     show headshot_cait sweet at headshot_left, speaking
     cait "Compelling."
-
-    show headshot_cait smile at headshot_left, speaking
-    cait "Alright, I’m convinced."
-
-    hide headshot_cait
-    show headshot_ada happy at headshot_right, speaking
-    ada "Heck yes!"
-    ada "Once I’m feeling better, I’ll start looking into details."
-
-    show headshot_ada mischief at headshot_right, speaking
-    ada "Just you wait…"
-
-    hide headshot_ada
-    show headshot_cait sweet at headshot_left, speaking
-    cait "..."
 
     hide headshot_cait
 

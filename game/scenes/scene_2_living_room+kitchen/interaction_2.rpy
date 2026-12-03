@@ -23,6 +23,8 @@ default scene_2_interaction_2_crucifer_cut = False
 
 default scene_2_interaction_2_pot_done = False
 
+default scene_2_interaction_2_hearts_done = False
+
 
 ################################################################################
 ## Countertop Composition
@@ -41,14 +43,14 @@ init python:
                 (0, 0), "ingredient_veggies_pot"
             ])
 
-        if scene_2_interaction_2_broth_done:
-            layers.extend([
-                (0, 0), "ingredient_broth"
-            ])
-
         if scene_2_interaction_2_rabbit_done:
             layers.extend([
                 (0, 0), "ingredient_rabbit_pot"
+            ])
+
+        if scene_2_interaction_2_broth_done:
+            layers.extend([
+                (0, 0), "ingredient_broth"
             ])
 
         for overlay in overlays:
@@ -60,7 +62,6 @@ init python:
             (2300, 1200),
             *layers
         )
-
 
 ################################################################################
 ## Interactions
@@ -138,7 +139,7 @@ define scene_2_interaction_2_rabbit_objects = [
     Interaction(
         name="rabbit",
         interaction_type="interact",
-        area=(372, 444, 694, 404),
+        area=(344, 330, 534, 565),
         action="scene_2_interaction_2_rabbit_cut",
         completed="scene_2_interaction_2_rabbit_selected",
         mandatory=True
@@ -151,12 +152,20 @@ define scene_2_interaction_2_rabbit_cut_objects = [
     Interaction(
         name="rabbit_cut",
         interaction_type="interact",
-        area=(314, 311, 855, 651),
+        area=(344, 330, 534, 565),
         action="scene_2_interaction_2_rabbit_pot",
         completed="scene_2_interaction_2_rabbit_done",
         mandatory=True
     ),
-
+    
+    Interaction(
+        name="hearts",
+        interaction_type="observe",
+        area=(730, 258, 170, 157),
+        action="scene_2_interaction_2_hearts",
+        completed="scene_2_interaction_2_hearts_done",
+        mandatory=False
+    ),
 ]
 
 define scene_2_interaction_2_apiaceae_objects = [
@@ -244,7 +253,7 @@ label scene_2_interaction_2:
 
     else:
 
-        show expression Composite(
+        scene expression Composite(
             (2300, 1200),
             (0, 0), "bg light_cycle_3",
             (0, 0), "bg kitchen"
@@ -446,11 +455,45 @@ label scene_2_interaction_2_rabbit_cut:
             ) as bg at background_pan
             with Fade(0.3, 1.0, 0.3)
 
-            call screen interaction_screen(scene_2_interaction_2_rabbit_cut_objects)
-            call expression _return from _call_expression_7
+            while not scene_2_interaction_2_rabbit_done:
+
+                call screen interaction_screen(scene_2_interaction_2_rabbit_cut_objects)
+                call expression _return from _call_expression_7
 
     return
 
+################################################################################
+## Optional Observation - Hearts
+################################################################################
+
+label scene_2_interaction_2_hearts:
+
+    if scene_2_interaction_2_hearts_done:
+        return
+
+    show expression scene_2_interaction_2_countertop(
+        "ingredient_rabbit_cut"
+    ) as bg at background_freeze
+
+    show headshot_cait focus at headshot_left, speaking
+    cait "(I love hearts, so the rabbit strain I modified grows a few extra.)"
+    cait "(It used to freak Ada out, but she raises our g-13s, so she knows it doesn’t bother them.)"
+
+    show headshot_cait sweet at headshot_left, speaking
+    cait "(Even so, she’ll usually make herself scarce during the butchering.)"
+
+    show headshot_cait smile at headshot_left, speaking
+    cait "(I would never have gotten as far as I did in biosynthetics if I were squeamish about that sort of thing.)"
+
+    hide headshot_cait
+
+    $ scene_2_interaction_2_hearts_done = True
+
+    show expression scene_2_interaction_2_countertop(
+        "ingredient_rabbit_cut"
+    ) as bg at background_pan
+
+    return
 
 label scene_2_interaction_2_rabbit_pot:
 

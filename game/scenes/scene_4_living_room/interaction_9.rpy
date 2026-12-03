@@ -4,6 +4,17 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg ada_healthy_both_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_healthy_both",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## State
 ################################################################################
 
@@ -37,7 +48,7 @@ label scene_4_interaction_9:
     $ progress_interactions = scene_4_interaction_9_objects
     $ progress_open = False
 
-    scene bg ada_healthy_lungs at background_pan
+    scene bg ada_healthy_lungs_night at background_pan
     with Fade(1.0, 2.0, 1.0)
 
     while not scene_4_interaction_9_torso_done:
@@ -65,14 +76,14 @@ label scene_4_interaction_9_torso:
     if scene_4_interaction_9_torso_done:
         return
 
-    show bg ada_healthy_lungs at background_freeze
+    show bg ada_healthy_lungs_night at background_freeze
 
     menu:
 
         "Give Ada a new heart":
             pass
 
-    scene bg ada_healthy_both at background_fixed
+    scene bg ada_healthy_both_night at background_fixed
     with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking

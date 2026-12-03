@@ -4,6 +4,41 @@
 
 
 ################################################################################
+## Backgrounds
+################################################################################
+
+image bg d9_clothed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg d9_clothed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg d9_cut_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg d9_cut_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg d9_exposed_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg d9_exposed_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg d9_ports_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg d9_ports_torso",
+    (0, 0), "bg night_overlay"
+)
+
+image bg d9_tubes_torso_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg d9_tubes_torso",
+    (0, 0), "bg night_overlay"
+)
+
+
+################################################################################
 ## State
 ################################################################################
 
@@ -141,7 +176,7 @@ label scene_4_interaction_2:
 
 label scene_4_interaction_2_kitchen_floor:
 
-    show expression scene_4_interaction_1_background("kitchen") as bg at background_freeze
+    scene expression scene_4_interaction_1_background("kitchen") as bg at background_freeze
 
     menu:
 
@@ -173,7 +208,7 @@ label scene_4_interaction_2_kitchen_floor:
 
     hide headshot_cait
 
-    scene bg d9_clothed_torso at background_pan
+    scene bg d9_clothed_torso_night at background_pan
     with fade
 
     $ progress_interactions = scene_4_interaction_2_d9_neck_objects
@@ -234,7 +269,7 @@ label scene_4_interaction_2_d9_neck:
     if scene_4_interaction_2_d9_neck_done:
         return
 
-    show bg d9_clothed_torso at background_freeze
+    show bg d9_clothed_torso_night at background_freeze
 
     play sound "audio/loops/heartbeat_fast.mp3" volume 4
     pause 3.0
@@ -282,7 +317,7 @@ label scene_4_interaction_2_d9_neck:
 
     if scene_4_memories_played > scene_4_interaction_2_memory_before:
 
-        scene bg d9_clothed_torso at background_freeze
+        scene bg d9_clothed_torso_night at background_freeze
         with fade
 
     show headshot_cait bloody_panic at headshot_left, speaking
@@ -290,7 +325,7 @@ label scene_4_interaction_2_d9_neck:
 
     hide headshot_cait
 
-    show bg d9_clothed_torso at background_pan
+    show bg d9_clothed_torso_night at background_pan
 
     $ scene_4_interaction_2_d9_neck_done = True
 
@@ -306,13 +341,13 @@ label scene_4_interaction_2_d9_clothed:
     if scene_4_interaction_2_d9_clothed_done:
         return
 
-    show bg d9_cut_torso at background_freeze
+    show bg d9_cut_torso_night at background_freeze
 
     play sound "audio/sound_effects/tear_fabric.mp3"
 
     pause 1.0
 
-    show bg d9_exposed_torso at background_freeze
+    show bg d9_exposed_torso_night at background_freeze
 
     show headshot_cait bloody_focus at headshot_left, speaking
     cait "(Liquid-access ports aren’t always in standard locations.)"
@@ -333,7 +368,7 @@ label scene_4_interaction_2_d9_clothed:
 
     hide headshot_cait
 
-    show bg d9_exposed_torso at background_pan
+    show bg d9_exposed_torso_night at background_pan
 
     $ scene_4_interaction_2_d9_clothed_done = True
 
@@ -349,7 +384,7 @@ label scene_4_interaction_2_d9_exposed:
     if scene_4_interaction_2_d9_exposed_done:
         return
 
-    show bg d9_ports_torso at background_freeze
+    show bg d9_ports_torso_night at background_freeze
 
     play sound "audio/sound_effects/gas_release.mp3"
 
@@ -360,7 +395,7 @@ label scene_4_interaction_2_d9_exposed:
         "Hook up transfer tubes":
             pass
 
-    show bg d9_tubes_torso at background_freeze
+    show bg d9_tubes_torso_night at background_freeze
     with fade
 
     play sound "audio/sound_effects/d9_port_reveal.mp3"

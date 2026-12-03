@@ -18,14 +18,20 @@ label scene_2_dialogue_1:
     ) as bg at background_fixed
     with fade
 
-    show ada sleepy at sprite_right, speaking
-
     show headshot_cait smile at headshot_left, speaking
     cait "Ada? Are you awake?"
 
     hide headshot_cait
+    with None
+
     show ada sleepy at sprite_right, speaking
+    with Dissolve(0.5)
+
     ada "Zzz… Hnnnh?"
+
+    show ada sleepy at sprite_right, not_speaking
+    show headshot_cait sweet at headshot_left, speaking
+    cait "Oh, I see."
 
     show ada sleepy at sprite_right, not_speaking
     show headshot_cait sweet at headshot_left, speaking
@@ -145,6 +151,7 @@ label scene_2_dialogue_1:
     ada "...!"
 
     hide ada
+    with Dissolve(0.5)
 
     show headshot_cait focus at headshot_left, speaking
     cait "(I have a few hours to kill before I should start making dinner.)"

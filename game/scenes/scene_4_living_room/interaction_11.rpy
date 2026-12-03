@@ -17,6 +17,30 @@ image bg ada_tubes = Composite(
     (0, 0), "bg ada_tube_5"
 )
 
+image bg ada_tubes_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_tubes",
+    (0, 0), "bg night_overlay"
+)
+
+image bg ada_restored_open_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_restored_open",
+    (0, 0), "bg night_overlay"
+)
+
+image bg ada_restored_sealed_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_restored_sealed",
+    (0, 0), "bg night_overlay"
+)
+
+image bg ada_restored_sealed_hand_night = Composite(
+    (2300, 1200),
+    (0, 0), "bg ada_restored_sealed_hand",
+    (0, 0), "bg night_overlay"
+)
+
 
 ################################################################################
 ## State
@@ -52,7 +76,7 @@ label scene_4_interaction_11:
     $ progress_interactions = scene_4_interaction_11_objects
     $ progress_open = False
 
-    scene bg ada_healthy_both at background_pan
+    scene bg ada_healthy_both_night at background_pan
     with Fade(1.0, 2.0, 1.0)
 
     while not scene_4_interaction_11_torso_done:
@@ -80,14 +104,14 @@ label scene_4_interaction_11_torso:
     if scene_4_interaction_11_torso_done:
         return
 
-    show bg ada_healthy_both at background_freeze
+    show bg ada_healthy_both_night at background_freeze
 
     menu:
 
         "Hook up Ada to D9’s fluids":
             pass
 
-    scene bg ada_tubes at background_fixed
+    scene bg ada_tubes_night at background_fixed
     with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking
@@ -95,7 +119,7 @@ label scene_4_interaction_11_torso:
 
     cait "I’ll remake your body as many times as it takes."
 
-    scene bg ada_restored_open at background_fixed
+    scene bg ada_restored_open_night at background_fixed
     with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking
@@ -110,13 +134,13 @@ label scene_4_interaction_11_torso:
         "Sew her up":
             pass
 
-    scene bg ada_restored_sealed at background_fixed
+    scene bg ada_restored_sealed_night at background_fixed
     with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "You’re good as new, baby."
 
-    scene bg ada_restored_sealed_hand at background_fixed
+    scene bg ada_restored_sealed_hand_night at background_fixed
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "I can’t wait to see you again."
