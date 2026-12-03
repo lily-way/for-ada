@@ -54,12 +54,14 @@ label scene_3_dialogue_4:
     show headshot_cait bloody_panic at headshot_left, speaking
     cait "(Fuck…)"
     cait "(Martin…)"
+    show headshot_cait bloody_sob at headshot_left, speaking
     cait "(They’re all dead…)"
     cait "(I’m a monster…)"
     cait "(...)"
 
-    show headshot_cait bloody_focus at headshot_left, speaking
+    show headshot_cait bloody_pissed at headshot_left, speaking
     cait "(...)"
+    show headshot_cait bloody_focus at headshot_left, speaking
     cait "(It’s worth it.)"
     cait "(For Ada.)"
     cait "(My Ada.)"

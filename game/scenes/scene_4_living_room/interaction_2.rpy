@@ -176,6 +176,11 @@ label scene_4_interaction_2_kitchen_floor:
     scene bg d9_clothed_torso at background_pan
     with fade
 
+    show headshot_cait bloody_focus at headshot_left, speaking
+    cait "(Just need to make sure her heart is still beating.)"
+
+    hide headshot_cait
+
     $ progress_interactions = scene_4_interaction_2_d9_neck_objects
 
     while not scene_4_interaction_2_d9_neck_done:
@@ -326,6 +331,9 @@ label scene_4_interaction_2_d9_clothed:
 
     cait "(I’m sorry.)"
 
+    show headshot_cait bloody_sob at headshot_left, speaking
+    cait "(...)"
+
     cait "(I wish I could have known you better.)"
 
     show headshot_cait bloody_focus at headshot_left, speaking
@@ -429,14 +437,14 @@ label scene_4_interaction_2_return_to_living_room:
 
     call single_blur
 
-    show headshot_cait bloody_panic at headshot_left, speaking
+    show headshot_cait bloody_sob at headshot_left, speaking
     cait "(*huff* *huff*)"
 
     hide headshot_cait
 
     call single_blur
 
-    show headshot_cait bloody_panic at headshot_left, speaking
+    show headshot_cait bloody_sob at headshot_left, speaking
     cait "(Just hold on…)"
 
     hide headshot_cait

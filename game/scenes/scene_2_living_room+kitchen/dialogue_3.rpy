@@ -10,12 +10,15 @@ label scene_2_dialogue_3:
     ) as bg at background_fixed
     with Dissolve(0.5)
 
-    show headshot_cait focus at headshot_left, speaking
+    show headshot_cait sob at headshot_left, speaking
     cait "..."
     cait "(How long has it been…)"
+    show headshot_cait panic at headshot_left, speaking
     cait "(Martin.)"
     cait "(He can help.)"
+    show headshot_cait sob at headshot_left, speaking
     cait "(He has to help…)"
+    cait "..."
     cait "(I need to get my tools…)"
 
     hide headshot_cait
