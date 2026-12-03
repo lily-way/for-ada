@@ -36,10 +36,6 @@ label scene_2_dialogue_1:
     show headshot_cait sweet at headshot_left, speaking
     cait "Oh, I see."
 
-    show ada sleepy at sprite_right, not_speaking
-    show headshot_cait sweet at headshot_left, speaking
-    cait "Oh, I see."
-
     hide headshot_cait
     show ada sleepy at sprite_right, speaking
     ada "No… I’m awake…"

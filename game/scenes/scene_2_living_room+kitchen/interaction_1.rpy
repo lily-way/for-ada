@@ -801,7 +801,7 @@ label scene_2_interaction_1_radio_965:
 
         show headshot_cait focus at headshot_left, speaking
         cait "(Thank goodness for the monsoon.)"
-        cait "(Ada and I raise crops year-around, just enough to feed ourselves and barter a bit – but we don’t sell anything off-planet.)"
+        cait "(Ada and I raise crops year-round, just enough to feed ourselves and barter a bit – but we don’t sell anything off-planet.)"
         cait "(That means that for us, the wet season isn’t slow business.)"
 
         show headshot_cait smile at headshot_left, speaking

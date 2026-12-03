@@ -116,7 +116,7 @@ label scene_4_interaction_5_heart:
 
     $ scene_4_interaction_5_heart_done = True
 
-    call scene_4_interaction_5_update_background
+    call scene_4_interaction_5_update_background from _call_scene_4_interaction_5_update_background
 
     return
 
@@ -132,7 +132,7 @@ label scene_4_interaction_5_lungs:
 
     $ scene_4_interaction_5_lungs_done = True
 
-    call scene_4_interaction_5_update_background
+    call scene_4_interaction_5_update_background from _call_scene_4_interaction_5_update_background_1
 
     return
 

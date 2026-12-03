@@ -138,9 +138,6 @@ label scene_2_interaction_3_armchair:
     ada "*hack* *gasp*"
     ada "Hurts…"
 
-    show ada deathly at sprite_right, speaking
-    ada "Hurts…"
-
     show ada deathly at sprite_right, not_speaking
 
     show headshot_cait panic at headshot_left, speaking
