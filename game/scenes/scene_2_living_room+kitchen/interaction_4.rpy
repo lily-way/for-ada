@@ -229,10 +229,11 @@ label scene_2_interaction_4_door:
 
     show expression scene_2_interaction_4_background("living_room") as bg at background_freeze
 
-    show headshot_cait focus at headshot_left, speaking
+    show headshot_cait sob at headshot_left, speaking
     cait "(The storm…)"
     cait "(It doesn't matter.)"
     cait "(Don’t worry, Ada…)"
+    show headshot_cait focus at headshot_left, speaking
     cait "(I’ll save you.)"
 
     hide headshot_cait

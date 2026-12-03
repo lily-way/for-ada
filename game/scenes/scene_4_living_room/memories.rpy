@@ -90,7 +90,7 @@ label scene_4_memory_2:
 
     cait "In other words, short-term memory loss."
 
-    cait "Whoever cared for you before we met was long gone, as far as I could tell."
+    cait "The people cared for you when we met were anxious to be done with you, as far as I could tell."
 
     cait "But I thought you were fascinating."
 

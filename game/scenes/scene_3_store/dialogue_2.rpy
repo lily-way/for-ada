@@ -38,7 +38,9 @@ label scene_3_dialogue_2:
     show martin PJs_concerned at sprite_middle, not_speaking
     show headshot_cait panic at headshot_left, speaking
     cait "She just started coughing and coughing…"
+    show headshot_cait sob at headshot_left, speaking
     cait "And then…"
+    show headshot_cait panic at headshot_left, speaking
     cait "There was so much blood, Martin!"
 
     hide headshot_cait
@@ -54,7 +56,7 @@ label scene_3_dialogue_2:
     martin "She deserves better, and you are going to give that to her."
 
     show martin PJs_concerned at sprite_middle, not_speaking
-    show headshot_cait smile at headshot_left, speaking
+    show headshot_cait sob at headshot_left, speaking
     cait "Yeah?"
 
     hide headshot_cait
@@ -65,6 +67,7 @@ label scene_3_dialogue_2:
     show martin PJs_neutral at sprite_middle, not_speaking
     show headshot_cait smile at headshot_left, speaking
     cait "(He’s so kind…)"
+    show headshot_cait focus at headshot_left, speaking
     cait "(Together, we can save her.)"
     cait "(I can save her.)"
 

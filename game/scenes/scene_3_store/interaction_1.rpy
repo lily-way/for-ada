@@ -183,7 +183,7 @@ label scene_3_interaction_1_window:
             show headshot_cait focus at headshot_left, speaking
             cait "(Nothing.)"
 
-            show headshot_cait PO at headshot_left, speaking
+            show headshot_cait panic at headshot_left, speaking
             cait "(Fuck!)"
 
             hide headshot_cait

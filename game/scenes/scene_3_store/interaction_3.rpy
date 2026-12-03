@@ -261,7 +261,7 @@ label scene_3_interaction_3_exposed_organs:
 
     pause 0.3
 
-    show headshot_cait bloody_smile at headshot_left, speaking
+    show headshot_cait bloody_focus at headshot_left, speaking
     cait "(Thank you, Martin…)"
 
     hide headshot_cait
