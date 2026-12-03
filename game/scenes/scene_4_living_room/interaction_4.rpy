@@ -89,6 +89,7 @@ define scene_4_interaction_4_objects = [
 label scene_4_interaction_4:
 
     scene expression Solid("#000000")
+    with Fade(0.5, 1.0, 0.5)
 
     pause 2.0
 

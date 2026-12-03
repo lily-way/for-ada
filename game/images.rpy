@@ -253,7 +253,7 @@ image bg ada_tube_3 = "images/backgrounds/ada_tube_3.png"
 image bg ada_tube_4 = "images/backgrounds/ada_tube_4.png"
 image bg ada_tube_5 = "images/backgrounds/ada_tube_5.png"
 image bg ada_restored_open = Crop((0, 713, 2300, 1200),"images/backgrounds/ada_restored_open.png")
-image bg ada_restored_sealed = "images/backgrounds/ada_restored_sealed.png"
+image bg ada_restored_sealed = Crop((0, 713, 2300, 1200),"images/backgrounds/ada_restored_sealed.png")
 image bg ada_restored_sealed_hand = "images/backgrounds/ada_restored_hand.png"
 
 ################################################################################

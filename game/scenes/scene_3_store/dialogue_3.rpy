@@ -20,6 +20,7 @@ label scene_3_dialogue_3:
     with Dissolve(0.5)
 
     show martins_wife horror at sprite_middle, speaking
+    with Dissolve(0.5)
     martins_wife "Martin!!!!!!!"
     martins_wife "D9, protection mode!!!"
 

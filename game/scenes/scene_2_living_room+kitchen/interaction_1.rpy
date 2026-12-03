@@ -999,6 +999,7 @@ label scene_2_interaction_1_radio_1070:
         show headshot_cait sweet at headshot_left, speaking
         cait "..."
 
+        hide headshot_cait
 
         $ scene_2_interaction_1_radio_1070_done = True
 

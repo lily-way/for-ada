@@ -7,7 +7,10 @@ label scene_3_dialogue_1:
     scene bg store_night at background_fixed
     with Dissolve(0.5)
 
+    pause 0.5
+
     show d9 alarmed at sprite_middle, speaking
+    with Dissolve(0.75)
     d9 "...!"
 
     hide d9
@@ -50,6 +53,7 @@ label scene_3_dialogue_1:
     pause 3.0
 
     show d9 automaton at sprite_middle, speaking
+    with Dissolve(0.5)
     d9 "..."
 
     show d9 automaton at sprite_middle, not_speaking

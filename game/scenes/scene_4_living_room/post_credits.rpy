@@ -163,6 +163,22 @@ label end_credits:
     hide screen credit_slide
     with credit_fade
 
+    ############################################################################
+    ## Additional Music
+    ############################################################################
+
+    show screen credit_slide(
+        "Additional Music by",
+        "Felix Halaska"
+    )
+    with credit_fade
+
+    $ renpy.pause(2.0, modal=False, hard=True)
+
+    hide screen credit_slide
+    with credit_fade
+
+
 
     ############################################################################
     ## Special Thanks

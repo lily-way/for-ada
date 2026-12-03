@@ -31,6 +31,7 @@ label scene_3_dialogue_2:
     pause 4.5
 
     show martin PJs_concerned at sprite_middle, not_speaking
+    with Dissolve(0.5)
 
     show martin PJs_concerned at sprite_middle, speaking
     martin "What happened? Is she okay?"
