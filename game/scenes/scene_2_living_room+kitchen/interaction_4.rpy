@@ -112,23 +112,13 @@ define scene_2_interaction_4_kitchen_objects = [
 
 
 ################################################################################
-## Progress Interactions
-################################################################################
-
-define scene_2_interaction_4_progress_objects = (
-    scene_2_interaction_4_living_room_objects
-    + scene_2_interaction_4_kitchen_objects
-)
-
-
-################################################################################
 ## Scene
 ################################################################################
 
 label scene_2_interaction_4:
 
     $ scene_2_interaction_4_room = "living_room"
-    $ progress_interactions = scene_2_interaction_4_progress_objects
+    $ progress_interactions = scene_2_interaction_4_living_room_objects
     $ progress_open = False
 
     scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
@@ -137,11 +127,15 @@ label scene_2_interaction_4:
 
         if scene_2_interaction_4_room == "living_room":
 
-            call screen interaction_screen(scene_2_interaction_4_living_room_objects)
+            call screen interaction_screen(
+                scene_2_interaction_4_living_room_objects
+            )
 
         elif scene_2_interaction_4_room == "kitchen":
 
-            call screen interaction_screen(scene_2_interaction_4_kitchen_objects)
+            call screen interaction_screen(
+                scene_2_interaction_4_kitchen_objects
+            )
 
         call expression _return from _call_expression_11
 
@@ -158,7 +152,7 @@ label scene_2_interaction_4:
 label scene_2_interaction_4_go_kitchen:
 
     $ scene_2_interaction_4_room = "kitchen"
-    $ progress_interactions = scene_2_interaction_4_progress_objects
+    $ progress_interactions = scene_2_interaction_4_kitchen_objects
 
     scene expression scene_2_interaction_4_background("kitchen") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)
@@ -169,7 +163,7 @@ label scene_2_interaction_4_go_kitchen:
 label scene_2_interaction_4_go_living_room:
 
     $ scene_2_interaction_4_room = "living_room"
-    $ progress_interactions = scene_2_interaction_4_progress_objects
+    $ progress_interactions = scene_2_interaction_4_living_room_objects
 
     scene expression scene_2_interaction_4_background("living_room") as bg at background_pan
     with Fade(0.3, 0.2, 0.3)

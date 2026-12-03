@@ -25,7 +25,7 @@ label scene_4_interaction_3:
     $ progress_open = False
 
     scene bg ada_hand_1 at background_fixed
-    with fade
+    with Fade(1.0, 2.0, 1.0)
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "There you are."

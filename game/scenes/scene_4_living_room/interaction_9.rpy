@@ -38,7 +38,7 @@ label scene_4_interaction_9:
     $ progress_open = False
 
     scene bg ada_healthy_lungs at background_pan
-    with fade
+    with Fade(1.0, 2.0, 1.0)
 
     while not scene_4_interaction_9_torso_done:
 

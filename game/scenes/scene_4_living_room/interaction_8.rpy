@@ -104,7 +104,7 @@ label scene_4_interaction_8:
     $ progress_open = False
 
     scene expression scene_4_interaction_4_background() as bg at background_pan
-    with Fade(0.5, 2.0, 0.5)
+    with Fade(1.0, 2.0, 1.0)
 
     $ progress_interactions = scene_4_interaction_8_file_objects
 
@@ -278,6 +278,8 @@ label scene_4_interaction_8_bed:
     show expression scene_4_interaction_4_background() as bg at background_freeze
 
     show young_ada smile at sprite_right, speaking
+    with Dissolve(0.5)
+
     young_ada "Stop me if you’ve heard this one before."
 
     show young_ada smile at sprite_right, not_speaking

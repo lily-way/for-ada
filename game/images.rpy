@@ -31,6 +31,11 @@ image bg light_cycle_2 = "images/backgrounds/Light_Cycles(2).png"
 image bg light_cycle_3 = "images/backgrounds/Light_Cycles(3).png"
 image bg light_cycle_4 = "images/backgrounds/Light_Cycles(4).png"
 
+################################################################################
+## G-13 Headshots
+################################################################################
+
+image headshot_g_13 = make_headshot("images/characters/headshots/g-13_headshot.png")
 
 ################################################################################
 ## Cait Headshots
@@ -236,15 +241,18 @@ image bg d9_tubes_torso = "images/backgrounds/d9_tubes_torso.png"
 
 image bg ada_hand_1 = "images/backgrounds/ada_hand_1.png"
 image bg ada_hand_2 = "images/backgrounds/ada_hand_2.png"
-image bg ada_healthy_neither = "images/backgrounds/ada_healthy_neither.png"
-image bg ada_healthy_lungs = "images/backgrounds/ada_healthy_lungs.png"
-image bg ada_healthy_both = "images/backgrounds/ada_healthy_both.png"
+image bg ada_healthy_neither = Crop((0, 713, 2300, 1200),"images/backgrounds/ada_healthy_neither.png")
+image bg ada_no_heart = Crop((0, 713, 2300, 1200), "images/backgrounds/ada_no_heart.png")
+image bg ada_no_lungs = Crop((0, 713, 2300, 1200), "images/backgrounds/ada_no_lungs.png")
+image bg ada_no_organs = Crop((0, 713, 2300, 1200), "images/backgrounds/ada_no_organs.png")
+image bg ada_healthy_both = Crop((0, 713, 2300, 1200), "images/backgrounds/ada_healthy_both.png")
+image bg ada_healthy_lungs = Crop((0, 713, 2300, 1200), "images/backgrounds/ada_healthy_lungs.png")
 image bg ada_tube_1 = "images/backgrounds/ada_tube_1.png"
 image bg ada_tube_2 = "images/backgrounds/ada_tube_2.png"
 image bg ada_tube_3 = "images/backgrounds/ada_tube_3.png"
 image bg ada_tube_4 = "images/backgrounds/ada_tube_4.png"
 image bg ada_tube_5 = "images/backgrounds/ada_tube_5.png"
-image bg ada_restored_open = "images/backgrounds/ada_restored_open.png"
+image bg ada_restored_open = Crop((0, 713, 2300, 1200),"images/backgrounds/ada_restored_open.png")
 image bg ada_restored_sealed = "images/backgrounds/ada_restored_sealed.png"
 image bg ada_restored_sealed_hand = "images/backgrounds/ada_restored_hand.png"
 

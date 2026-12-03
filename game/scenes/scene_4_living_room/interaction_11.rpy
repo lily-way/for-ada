@@ -53,7 +53,7 @@ label scene_4_interaction_11:
     $ progress_open = False
 
     scene bg ada_healthy_both at background_pan
-    with fade
+    with Fade(1.0, 2.0, 1.0)
 
     while not scene_4_interaction_11_torso_done:
 
@@ -117,7 +117,6 @@ label scene_4_interaction_11_torso:
     cait "You’re good as new, baby."
 
     scene bg ada_restored_sealed_hand at background_fixed
-    with fade
 
     show headshot_cait bloody_sweet at headshot_left, speaking
     cait "I can’t wait to see you again."

@@ -2,7 +2,7 @@
 ## Interaction System
 ################################################################################
 
-init python:
+init -10 python:
 
     class Interaction:
 
@@ -51,6 +51,9 @@ init python:
 ################################################################################
 
 screen interaction_screen(interactions):
+
+    key "K_b" action Function(debug_editor_open)
+
     fixed:
         xsize 2300
         ysize 1200
@@ -67,8 +70,8 @@ screen interaction_screen(interactions):
 
                 padding (0, 0)
 
-                # background Solid("#00FF0066")
-                # hover_background Solid("#00FF0099")
+                background Solid("#00FF0066")
+                hover_background Solid("#00FF0099")
 
                 mouse interaction.get_cursor()
 

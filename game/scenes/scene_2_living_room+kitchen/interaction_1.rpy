@@ -470,7 +470,10 @@ label scene_2_interaction_1_window:
 
     hide headshot_cait
 
+    show headshot_g_13 at headshot_right, speaking
     "G-13" "Wheek! Wheek! Wheek!"
+    
+    hide headshot_g_13
 
     show headshot_cait PO at headshot_left, speaking
     cait "Bastard."

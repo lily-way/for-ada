@@ -7,7 +7,8 @@
 ## State
 ################################################################################
 
-default scene_4_interaction_5_torso_done = False
+default scene_4_interaction_5_heart_done = False
+default scene_4_interaction_5_lungs_done = False
 
 
 ################################################################################
@@ -17,11 +18,20 @@ default scene_4_interaction_5_torso_done = False
 define scene_4_interaction_5_objects = [
 
     Interaction(
-        name="ada_torso",
+        name="ada_heart",
         interaction_type="interact",
-        area=(891, 140, 511, 836),
-        action="scene_4_interaction_5_torso",
-        completed="scene_4_interaction_5_torso_done",
+        area=(1047, 634, 187, 297),
+        action="scene_4_interaction_5_heart",
+        completed="scene_4_interaction_5_heart_done",
+        mandatory=True
+    ),
+
+    Interaction(
+        name="ada_lungs",
+        interaction_type="interact",
+        area=(1023, 156, 229, 364),
+        action="scene_4_interaction_5_lungs",
+        completed="scene_4_interaction_5_lungs_done",
         mandatory=True
     ),
 
@@ -38,7 +48,7 @@ label scene_4_interaction_5:
     $ progress_open = False
 
     scene bg ada_healthy_neither at background_fixed
-    with fade
+    with Fade(1.0, 2.0, 1.0)
 
     show headshot_cait bloody_worry at headshot_left, speaking
     cait "What a horrible night…"
@@ -54,7 +64,10 @@ label scene_4_interaction_5:
 
     show bg ada_healthy_neither at background_pan
 
-    while not scene_4_interaction_5_torso_done:
+    while not (
+        scene_4_interaction_5_heart_done
+        and scene_4_interaction_5_lungs_done
+    ):
 
         call screen interaction_screen(
             scene_4_interaction_5_objects
@@ -69,14 +82,60 @@ label scene_4_interaction_5:
 
 
 ################################################################################
-## Ada's Torso
+## Ada's Heart
 ################################################################################
 
-label scene_4_interaction_5_torso:
+label scene_4_interaction_5_heart:
 
-    if scene_4_interaction_5_torso_done:
+    if scene_4_interaction_5_heart_done:
         return
 
-    $ scene_4_interaction_5_torso_done = True
+    $ scene_4_interaction_5_heart_done = True
+
+    call scene_4_interaction_5_update_background
+
+    return
+
+
+################################################################################
+## Ada's Lungs
+################################################################################
+
+label scene_4_interaction_5_lungs:
+
+    if scene_4_interaction_5_lungs_done:
+        return
+
+    $ scene_4_interaction_5_lungs_done = True
+
+    call scene_4_interaction_5_update_background
+
+    return
+
+
+################################################################################
+## Update Background
+################################################################################
+
+label scene_4_interaction_5_update_background:
+
+    if (
+        scene_4_interaction_5_heart_done
+        and scene_4_interaction_5_lungs_done
+    ):
+
+        show bg ada_no_organs at background_pan
+
+        with None
+
+        pause 1.0
+
+    elif scene_4_interaction_5_heart_done:
+
+        show bg ada_no_heart at background_pan
+
+    elif scene_4_interaction_5_lungs_done:
+
+        show bg ada_no_lungs at background_pan
 
     return

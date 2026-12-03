@@ -37,8 +37,8 @@ label scene_4_interaction_7:
     $ progress_interactions = scene_4_interaction_7_objects
     $ progress_open = False
 
-    scene bg ada_healthy_neither at background_pan
-    with fade
+    scene bg ada_no_organs at background_pan
+    with Fade(1.0, 2.0, 1.0)
 
     while not scene_4_interaction_7_torso_done:
 
@@ -65,7 +65,7 @@ label scene_4_interaction_7_torso:
     if scene_4_interaction_7_torso_done:
         return
 
-    show bg ada_healthy_neither at background_freeze
+    show bg ada_no_organs at background_freeze
 
     menu:
 
