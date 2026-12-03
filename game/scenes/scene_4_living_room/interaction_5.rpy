@@ -149,6 +149,8 @@ label scene_4_interaction_5_update_background:
 
         show bg ada_no_organs_night at background_pan
 
+        play sound "audio/sound_effects/organ_removal.mp3"
+
         with None
 
         pause 1.0
@@ -157,8 +159,12 @@ label scene_4_interaction_5_update_background:
 
         show bg ada_no_heart_night at background_pan
 
+        play sound "audio/sound_effects/organ_removal.mp3"
+
     elif scene_4_interaction_5_lungs_done:
 
         show bg ada_no_lungs_night at background_pan
+
+        play sound "audio/sound_effects/organ_removal.mp3"
 
     return
